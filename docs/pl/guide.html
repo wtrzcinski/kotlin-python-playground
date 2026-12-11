@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23f3b205'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%23161616'%3EPy%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <title>Jak korzystać z playgroundu · KoPy Playground</title>
+    <meta name="description" content="Playground ma trzy części: panel Pliki po lewej, edytor z kartą dla każdego skryptu i konsolę pod nim. Na telefonie są to trzy karty: Pliki, Kod i Konsola." />
+    <link rel="canonical" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/pl/guide.html" />
+    <link rel="alternate" hreflang="en" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <link rel="alternate" hreflang="pl" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/pl/guide.html" />
+    <link rel="alternate" hreflang="fr" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/fr/guide.html" />
+    <link rel="alternate" hreflang="es" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/es/guide.html" />
+    <link rel="alternate" hreflang="de" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/de/guide.html" />
+    <link rel="alternate" hreflang="da" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/guide.html" />
+    <link rel="alternate" hreflang="uk" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/guide.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/zh/guide.html" />
+    <link rel="alternate" hreflang="x-default" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="KoPy Playground" />
+    <meta property="og:title" content="Jak korzystać z playgroundu · KoPy Playground" />
+    <meta property="og:description" content="Playground ma trzy części: panel Pliki po lewej, edytor z kartą dla każdego skryptu i konsolę pod nim. Na telefonie są to trzy karty: Pliki, Kod i Konsola." />
+    <meta property="og:url" content="https://wtrzcinski.github.io/kotlin-python-playground/docs/pl/guide.html" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Jak korzystać z playgroundu","description":"Playground ma trzy części: panel Pliki po lewej, edytor z kartą dla każdego skryptu i konsolę pod nim. Na telefonie są to trzy karty: Pliki, Kod i Konsola.","url":"https://wtrzcinski.github.io/kotlin-python-playground/docs/pl/guide.html","inLanguage":"pl","isPartOf":{"@type":"WebSite","name":"KoPy Playground","url":"https://wtrzcinski.github.io/kotlin-python-playground/"}}</script>
+    <script>(function followColorScheme(key, event) {
+	const system = matchMedia("(prefers-color-scheme: light)");
+	const fixed = new URLSearchParams(location.hash.slice(1)).get("theme");
+	const apply = () => {
+		let choice = fixed;
+		try {
+			choice ??= localStorage.getItem(key);
+		} catch {}
+		const light = choice === "light" || choice !== "dark" && system.matches;
+		document.documentElement.dataset.theme = light ? "light" : "dark";
+	};
+	apply();
+	system.addEventListener("change", apply);
+	window.addEventListener("storage", (change) => {
+		if (change.key === key) apply();
+	});
+	addEventListener(event, apply);
+})("kopy-color-scheme", "kopy-color-scheme");</script>
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../isolation.js"></script>
+    <script src="../../embed.js" async></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span class="name">KoPy Playground</span></a>
+      <details class="languages">
+        <summary class="control" aria-label="Język" title="Język: Polski">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="1.2"><circle cx="8" cy="8" r="6.5" /><ellipse cx="8" cy="8" rx="3" ry="6.5" /><path d="M1.5 8h13M2.5 4.5h11M2.5 11.5h11" /></g></svg>
+        </summary>
+        <ul>
+<li><a href="../guide.html" lang="en" hreflang="en" data-language="en"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#012169" /><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.4" /><path d="M0 0l18 12M18 0L0 12" stroke="#c8102e" stroke-width="0.9" /><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="4" /><path d="M9 0v12M0 6h18" stroke="#c8102e" stroke-width="2.4" /></svg>English</a></li>
+<li><a href="../pl/guide.html" lang="pl" hreflang="pl" data-language="pl" aria-current="true"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#fff" /><path d="M0 6h18v6H0z" fill="#dc143c" /></svg>Polski</a></li>
+<li><a href="../fr/guide.html" lang="fr" hreflang="fr" data-language="fr"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h6v12H0z" fill="#0055a4" /><path d="M6 0h6v12H6z" fill="#fff" /><path d="M12 0h6v12h-6z" fill="#ef4135" /></svg>Français</a></li>
+<li><a href="../es/guide.html" lang="es" hreflang="es" data-language="es"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#aa151b" /><path d="M0 3h18v6H0z" fill="#f1bf00" /></svg>Español</a></li>
+<li><a href="../de/guide.html" lang="de" hreflang="de" data-language="de"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v4H0z" /><path d="M0 4h18v4H0z" fill="#d00" /><path d="M0 8h18v4H0z" fill="#ffce00" /></svg>Deutsch</a></li>
+<li><a href="../da/guide.html" lang="da" hreflang="da" data-language="da"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#c8102e" /><path d="M6.8 0v12M0 6h18" stroke="#fff" stroke-width="1.8" /></svg>Dansk</a></li>
+<li><a href="../uk/guide.html" lang="uk" hreflang="uk" data-language="uk"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#0057b7" /><path d="M0 6h18v6H0z" fill="#ffd700" /></svg>Українська</a></li>
+<li><a href="../zh/guide.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#ee1c25" /><polygon points="3.00,1.10 3.44,2.39 4.81,2.41 3.71,3.23 4.12,4.54 3.00,3.75 1.88,4.54 2.29,3.23 1.19,2.41 2.56,2.39" fill="#ff0" /><path d="M6 1.2h.01M7.3 2.4h.01M7.3 4h.01M6 5.2h.01" stroke="#ff0" stroke-width="0.9" stroke-linecap="round" /></svg>简体中文</a></li>
+        </ul>
+      </details>
+      <button type="button" class="control scheme" data-labels="{&quot;system&quot;:{&quot;label&quot;:&quot;Kolory: systemowe&quot;,&quot;title&quot;:&quot;Kolory: systemowe. Kliknij, aby zmienić na: jasne.&quot;},&quot;light&quot;:{&quot;label&quot;:&quot;Kolory: jasne&quot;,&quot;title&quot;:&quot;Kolory: jasne. Kliknij, aby zmienić na: ciemne.&quot;},&quot;dark&quot;:{&quot;label&quot;:&quot;Kolory: ciemne&quot;,&quot;title&quot;:&quot;Kolory: ciemne. Kliknij, aby zmienić na: systemowe.&quot;}}" hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="system"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 2 A6 6 0 0 1 8 14 Z" fill="currentColor" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="light"><circle cx="8" cy="8" r="3" fill="currentColor" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="dark"><path d="M10.5 2.5 A6 6 0 1 0 13.5 10.5 A4.5 4.5 0 0 1 10.5 2.5 Z" fill="currentColor" /></svg></button>
+      <a class="cta" href="../../">Playground</a>
+    </header>
+    <script>(function runControls(schemeKey, schemeEvent, storedLanguage) {
+	const button = document.querySelector("header .scheme");
+	const menu = document.querySelector("header .languages");
+	if (button === null || menu === null) return;
+	const labels = JSON.parse(button.dataset.labels ?? "{}");
+	const choices = Object.keys(labels);
+	const stored = () => {
+		try {
+			const choice = localStorage.getItem(schemeKey) ?? "";
+			return choices.includes(choice) ? choice : "system";
+		} catch {
+			return "system";
+		}
+	};
+	const store = (key, value) => {
+		try {
+			localStorage.setItem(key, value);
+		} catch {}
+	};
+	const show = () => {
+		const choice = stored();
+		button.dataset.choice = choice;
+		button.setAttribute("aria-label", labels[choice]?.label ?? "");
+		button.title = labels[choice]?.title ?? "";
+	};
+	show();
+	button.hidden = false;
+	button.addEventListener("click", () => {
+		store(schemeKey, choices[(choices.indexOf(stored()) + 1) % choices.length] ?? "system");
+		dispatchEvent(new Event(schemeEvent));
+		show();
+	});
+	addEventListener("storage", show);
+	const opener = menu.querySelector("summary");
+	const links = [...menu.querySelectorAll("a")];
+	for (const link of links) link.addEventListener("click", () => {
+		store(storedLanguage, link.dataset.language ?? "");
+	});
+	document.addEventListener("pointerdown", (event) => {
+		if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+	});
+	menu.addEventListener("keydown", (event) => {
+		const step = {
+			ArrowDown: 1,
+			ArrowUp: -1
+		}[event.key];
+		if (event.key === "Escape") {
+			menu.open = false;
+			opener?.focus();
+		} else if (step !== void 0 && menu.open) {
+			event.preventDefault();
+			const index = links.findIndex((link) => link === document.activeElement);
+			const next = index === -1 && step === -1 ? -1 : index + step;
+			links.at(next % links.length)?.focus();
+		}
+	});
+})("kopy-color-scheme", "kopy-color-scheme", "kopy-language");</script>
+    <div class="layout">
+      <nav class="sidebar" aria-label="Przewodnik">
+        <ul>
+<li><a href="../pl/index.html">Uruchamiaj Pythona w przeglądarce</a></li>
+<li><a href="../pl/guide.html" aria-current="page">Jak korzystać z playgroundu</a></li>
+<li><a href="../pl/graphics.html">Okna, rysunki i gry</a></li>
+<li><a href="../pl/python.html">Co potrafi tu Python</a></li>
+<li><a href="../pl/faq.html">Pytania i odpowiedzi</a></li>
+        </ul>
+      </nav>
+      <main>
+<h1 id="jak-korzystać-z-playgroundu">Jak korzystać z playgroundu</h1>
+<p>Playground ma trzy części: panel <strong>Pliki</strong> po lewej, <strong>edytor</strong> z kartą dla każdego skryptu i <strong>konsolę</strong> pod nim. Na telefonie są to
+trzy karty: Pliki, Kod i Konsola.</p>
+<p>Przeciągaj linie między tymi częściami, aby zmieniać ich rozmiary; playground je zapamięta. Dwa przyciski przy lewej krawędzi
+okna ukrywają i pokazują panel Pliki oraz konsolę. Konsola wraca, gdy skrypt zostaje uruchomiony.</p>
+<p>Przycisk z globusem w górnym pasku zmienia język playgroundu. Przycisk obok niego przełącza kolory między systemowymi, jasnymi
+i ciemnymi, a jego ikona pokazuje, co jest wybrane. Ten przewodnik ma te same dwa przyciski, a wybór jest wspólny.</p>
+<h2 id="uruchamianie-i-zatrzymywanie">Uruchamianie i zatrzymywanie</h2>
+<p>Naciśnij <strong>Uruchom</strong> albo <strong>Ctrl+Enter</strong> (<strong>⌘+Enter</strong> na Macu), aby uruchomić skrypt z otwartej karty. Wiersz pod konsolą informuje, kiedy
+skrypt się zakończył i ile to trwało. Gdy skrypt działa, przycisk zmienia się w <strong>Zatrzymaj</strong>: zgłasza w programie wyjątek
+<code>KeyboardInterrupt</code>, tak jak Ctrl+C w terminalu, więc blok <code>try</code>/<code>finally</code> nadal się wykona. Program, który nie zakończy się w ciągu kilku
+sekund, jest przerywany bez tego, a ponowne naciśnięcie <strong>Zatrzymaj</strong> przerywa go od razu.</p>
+<p>Gdy coś pójdzie nie tak, konsola wypisuje ślad wywołań taki jak w CPythonie, a edytor podkreśla błędny kod i pokazuje komunikat błędu:</p>
+<pre tabindex="0" class="kopy"><code>def average(numbers):
+    return sum(numbers) / len(numbers)
+
+print(average([3, 4, 5]))
+print(average([]))
+</code></pre>
+<p>Konsola przechowuje ostatnie 5000 wierszy wyniku, albo mniej, gdy są długie, i przewija się do końca, dopóki nie przewiniesz jej w górę.
+<strong>Wyczyść</strong> ją opróżnia.</p>
+<h2 id="debugowanie">Debugowanie</h2>
+<p>Punkt przerwania wstrzymuje program w danym wierszu, aby można było obejrzeć jego zmienne. Kliknij po lewej stronie numeru wiersza albo
+naciśnij w nim <strong>F9</strong>, aby ustawić punkt przerwania w wierszu z kodem, a jeszcze raz, aby go usunąć. Potem naciśnij <strong>Debuguj</strong>: skrypt
+wykona się do pierwszego punktu przerwania. Jeśli nie ma żadnego, zostanie wstrzymany w pierwszym wierszu.</p>
+<p>Gdy program jest wstrzymany, edytor wyróżnia wiersz, który wykona się jako następny, a panel nad konsolą pokazuje zmienne i stos
+wywołań: funkcje, które wywołały się nawzajem, aby tu dotrzeć. Wybierz jedną z nich, aby zobaczyć jej wiersz. Przyciski panelu
+wznawiają program:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Przycisk</th>
+<th>Klawisz</th>
+<th>Co robi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kontynuuj</td>
+<td>F8</td>
+<td>Działa do następnego punktu przerwania</td>
+</tr>
+<tr>
+<td>Wstrzymaj</td>
+<td>F8</td>
+<td>Wstrzymuje działający program w następnym wierszu</td>
+</tr>
+<tr>
+<td>Krok nad</td>
+<td>F10</td>
+<td>Wykonuje wiersz razem z wywołanymi funkcjami i ponownie wstrzymuje</td>
+</tr>
+<tr>
+<td>Krok do</td>
+<td>F11</td>
+<td>Wchodzi do funkcji wywołanej w wierszu</td>
+</tr>
+<tr>
+<td>Krok na zewnątrz</td>
+<td>Shift+F11</td>
+<td>Działa do końca funkcji</td>
+</tr>
+<tr>
+<td>Zatrzymaj</td>
+<td></td>
+<td>Kończy program</td>
+</tr>
+</tbody></table>
+<p>Debuger wstrzymuje tylko Twoje własne pliki, więc wejście do funkcji biblioteki standardowej prowadzi do następnego wiersza Twojego
+kodu. Punkty przerwania są zapisywane razem ze skryptami. Możesz je ustawiać i usuwać, gdy program działa.</p>
+<p><strong>Wstrzymaj</strong> pokazuje, gdzie jest program, który się nie kończy. Program, który czeka na dane lub na kliknięcie w swoim oknie, zostaje
+wstrzymany w wierszu, który wykona później.</p>
+<h2 id="wczytywanie-danych">Wczytywanie danych</h2>
+<p><code>input()</code> czeka na wiersz: wpisz go w polu, które pojawi się w konsoli, i naciśnij <strong>Enter</strong>. <strong>Ctrl+D</strong> w pustym wierszu kończy dane
+wejściowe, więc <code>input()</code> zgłasza <code>EOFError</code>, tak jak w terminalu.</p>
+<pre tabindex="0" class="kopy"><code>name = input(&quot;What is your name? &quot;)
+print(f&quot;Nice to meet you, {name}.&quot;)
+</code></pre>
+<h2 id="pisanie-kodu">Pisanie kodu</h2>
+<p>Edytor jest przygotowany do Pythona:</p>
+<ul>
+<li>wcina blok o cztery spacje po wierszu zakończonym <code>:</code>;</li>
+<li>podpowiada nazwy w trakcie pisania: nazwy z Twojego skryptu, słowa kluczowe, funkcje wbudowane i atrybuty importowanych modułów, np.
+<code>math.sq</code> → <code>math.sqrt</code>;</li>
+<li><strong>Ctrl+F</strong> wyszukuje, margines numeruje wiersze i zwija bloki, a nawiasy pokazują swoją parę.</li>
+</ul>
+<h2 id="karty-i-pliki">Karty i pliki</h2>
+<p>Każda karta pokazuje plik: <strong>Nowy skrypt</strong> otwiera nowy plik Pythona o nazwie <code>module_1.py</code>, <code>module_2.py</code> i tak dalej, a
+<strong>Otwórz przykład</strong> w menu <strong>☰</strong> otwiera przykład w nowej karcie. Zamknij kartę przyciskiem <strong>×</strong> albo zaznacz ją i naciśnij <strong>Delete</strong>; klawisze strzałek
+przechodzą między kartami. Zamknięcie karty nie usuwa pliku: wybierz go w panelu Pliki, aby otworzyć go ponownie. Po zamknięciu ostatniej
+karty edytor jest pusty, dopóki nie otworzysz pliku lub nie utworzysz nowego skryptu.</p>
+<p>Każdy plik jest też modułem. Zmień nazwę pliku na <code>helpers.py</code> w jego menu w panelu Pliki i napisz <code>import helpers</code> w innej karcie: każde
+uruchomienie widzi najnowszy kod każdego pliku.</p>
+<h2 id="pliki">Pliki</h2>
+<p>Twoje skrypty i pliki, które programy zapisują za pomocą <code>open()</code>, znajdują się razem w prywatnym systemie plików przeglądarki. Jest on
+wspólny dla wszystkich skryptów playgroundu i przetrwa odświeżenie strony. To dobre miejsce na rekord lub zapisaną grę:</p>
+<pre tabindex="0"><code class="language-python">with open(&quot;visits.txt&quot;, &quot;a&quot;) as file:
+    file.write(&quot;visited\n&quot;)
+
+with open(&quot;visits.txt&quot;) as file:
+    print(&quot;You ran this script&quot;, len(file.readlines()), &quot;times&quot;)
+</code></pre>
+<p>Panel Pliki wymienia każdy plik: wybierz go, aby otworzyć go w karcie. Uruchomić można tylko plik Pythona; każdy inny plik tekstowy można
+edytować, a plik, który nie jest tekstem, np. obraz, można wyeksportować. Kliknij plik prawym przyciskiem albo dotknij go i przytrzymaj, aby
+wybrać <strong>Uruchom</strong> lub <strong>Debuguj</strong>, które otwierają plik Pythona w jego karcie i go uruchamiają, <strong>Zmień nazwę</strong>, <strong>Eksportuj</strong> lub <strong>Usuń</strong>. Program
+też może zmienić lub usunąć Twoje pliki Pythona, a otwarta karta pokaże nowy kod po jego zakończeniu. Programy mogą również tworzyć,
+wypisywać i usuwać katalogi za pomocą <code>os</code> i <code>pathlib</code>. Nie mają dostępu do plików Twojego komputera.</p>
+<h2 id="zapisywanie-i-udostępnianie">Zapisywanie i udostępnianie</h2>
+<p>Skrypty zapisują się w przeglądarce w trakcie pisania i wracają, gdy następnym razem otworzysz playground. Aby udostępnić skrypt, kliknij
+jego plik prawym przyciskiem w panelu Pliki albo dotknij go i przytrzymaj, a potem wybierz <strong>Udostępnij</strong>. Powstanie link: kod jest skompresowany
+w samym linku, więc żaden serwer go nie przechowuje. Kto otworzy link, zobaczy skrypt w nowej karcie, obok własnych skryptów.</p>
+<p><strong>Usuń wszystkie pliki</strong> w menu <strong>☰</strong> usuwa wszystkie Twoje pliki, także skrypty, zamyka wszystkie karty, zatrzymuje działający skrypt i czyści konsolę. Najpierw prosi
+o potwierdzenie, bo plików nie da się odzyskać, a gdy żadnych nie ma, jest nieaktywne.</p>
+<h2 id="umieść-skrypt-na-swojej-stronie">Umieść skrypt na swojej stronie</h2>
+<p>Twoja strona, na przykład kurs albo blog, może pokazać skrypt w małym edytorze, który go uruchamia. Dodaj do niej raz ten wiersz:</p>
+<pre tabindex="0"><code class="language-html">&lt;script src=&quot;https://wtrzcinski.github.io/kotlin-python-playground/embed.js&quot; async&gt;&lt;/script&gt;
+</code></pre>
+<p>Potem nadaj klasę <code>kopy</code> każdemu blokowi kodu, który ma się uruchamiać:</p>
+<pre tabindex="0"><code class="language-html">&lt;pre class=&quot;kopy&quot;&gt;&lt;code&gt;print(&quot;Hello!&quot;)&lt;/code&gt;&lt;/pre&gt;
+</code></pre>
+<p>Odwiedzający mogą zmienić kod i go uruchomić. Aby uruchamiać
+bloki z narzędzia do Markdownu, które nie mają tej klasy, dodaj <code>data-selector=&quot;pre code.language-python&quot;</code> do pierwszego wiersza.
+Edytory mają kolory systemu, chyba że ten wiersz ma też <code>data-theme=&quot;light&quot;</code> albo <code>data-theme=&quot;dark&quot;</code>.</p>
+<p>Wiele platform z kursami nie przyjmuje skryptów, ale przyjmuje <code>iframe</code>. Utwórz link poleceniem <strong>Udostępnij</strong> i dodaj <code>embed.html</code> przed znakiem <code>#</code>:</p>
+<pre tabindex="0"><code class="language-html">&lt;iframe src=&quot;https://wtrzcinski.github.io/kotlin-python-playground/embed.html#code=...&quot; title=&quot;Python&quot; width=&quot;100%&quot; height=&quot;400&quot;&gt;&lt;/iframe&gt;
+</code></pre>
+<p>Taki skrypt za każdym razem zaczyna bez plików, a <code>input()</code> zgłasza <code>EOFError</code>, bo na większości stron nie może czekać na wiersz.</p>
+<h2 id="skróty-klawiszowe">Skróty klawiszowe</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Klawisze</th>
+<th>Co robią</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ctrl+Enter, ⌘+Enter</td>
+<td>Uruchamia skrypt</td>
+</tr>
+<tr>
+<td>Ctrl+F, ⌘+F</td>
+<td>Wyszukuje w skrypcie</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Ustawia lub usuwa punkt przerwania</td>
+</tr>
+<tr>
+<td>F8, F10, F11</td>
+<td>Wznawia, wstrzymuje i wykonuje krokowo w debugerze</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Wysyła wiersz do <code>input()</code></td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Kończy dane wejściowe</td>
+</tr>
+<tr>
+<td>← → Home End</td>
+<td>Przechodzi między kartami, gdy jedna z nich ma fokus</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Zamyka wybraną kartę</td>
+</tr>
+</tbody></table>
+
+      </main>
+    </div>
+    <footer>
+      Darmowe i otwarte oprogramowanie na licencji MIT · <a href="https://github.com/wtrzcinski/kotlin-python" rel="noopener">Kod źródłowy na GitHubie</a>
+    </footer>
+  </body>
+</html>

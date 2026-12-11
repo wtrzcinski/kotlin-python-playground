@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23f3b205'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%23161616'%3EPy%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <title>Using the playground · KoPy Playground</title>
+    <meta name="description" content="The playground has three parts: the Files pane on the left, the editor with a tab for each script, and the console below it." />
+    <link rel="canonical" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <link rel="alternate" hreflang="en" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <link rel="alternate" hreflang="pl" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/pl/guide.html" />
+    <link rel="alternate" hreflang="fr" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/fr/guide.html" />
+    <link rel="alternate" hreflang="es" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/es/guide.html" />
+    <link rel="alternate" hreflang="de" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/de/guide.html" />
+    <link rel="alternate" hreflang="da" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/guide.html" />
+    <link rel="alternate" hreflang="uk" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/guide.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/zh/guide.html" />
+    <link rel="alternate" hreflang="x-default" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="KoPy Playground" />
+    <meta property="og:title" content="Using the playground · KoPy Playground" />
+    <meta property="og:description" content="The playground has three parts: the Files pane on the left, the editor with a tab for each script, and the console below it." />
+    <meta property="og:url" content="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Using the playground","description":"The playground has three parts: the Files pane on the left, the editor with a tab for each script, and the console below it.","url":"https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"KoPy Playground","url":"https://wtrzcinski.github.io/kotlin-python-playground/"}}</script>
+    <script>(function followColorScheme(key, event) {
+	const system = matchMedia("(prefers-color-scheme: light)");
+	const fixed = new URLSearchParams(location.hash.slice(1)).get("theme");
+	const apply = () => {
+		let choice = fixed;
+		try {
+			choice ??= localStorage.getItem(key);
+		} catch {}
+		const light = choice === "light" || choice !== "dark" && system.matches;
+		document.documentElement.dataset.theme = light ? "light" : "dark";
+	};
+	apply();
+	system.addEventListener("change", apply);
+	window.addEventListener("storage", (change) => {
+		if (change.key === key) apply();
+	});
+	addEventListener(event, apply);
+})("kopy-color-scheme", "kopy-color-scheme");</script>
+    <link rel="stylesheet" href="docs.css" />
+    <script type="module" src="isolation.js"></script>
+    <script src="../embed.js" async></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span class="name">KoPy Playground</span></a>
+      <details class="languages">
+        <summary class="control" aria-label="Language" title="Language: English">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="1.2"><circle cx="8" cy="8" r="6.5" /><ellipse cx="8" cy="8" rx="3" ry="6.5" /><path d="M1.5 8h13M2.5 4.5h11M2.5 11.5h11" /></g></svg>
+        </summary>
+        <ul>
+<li><a href="guide.html" lang="en" hreflang="en" data-language="en" aria-current="true"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#012169" /><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.4" /><path d="M0 0l18 12M18 0L0 12" stroke="#c8102e" stroke-width="0.9" /><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="4" /><path d="M9 0v12M0 6h18" stroke="#c8102e" stroke-width="2.4" /></svg>English</a></li>
+<li><a href="pl/guide.html" lang="pl" hreflang="pl" data-language="pl"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#fff" /><path d="M0 6h18v6H0z" fill="#dc143c" /></svg>Polski</a></li>
+<li><a href="fr/guide.html" lang="fr" hreflang="fr" data-language="fr"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h6v12H0z" fill="#0055a4" /><path d="M6 0h6v12H6z" fill="#fff" /><path d="M12 0h6v12h-6z" fill="#ef4135" /></svg>Français</a></li>
+<li><a href="es/guide.html" lang="es" hreflang="es" data-language="es"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#aa151b" /><path d="M0 3h18v6H0z" fill="#f1bf00" /></svg>Español</a></li>
+<li><a href="de/guide.html" lang="de" hreflang="de" data-language="de"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v4H0z" /><path d="M0 4h18v4H0z" fill="#d00" /><path d="M0 8h18v4H0z" fill="#ffce00" /></svg>Deutsch</a></li>
+<li><a href="da/guide.html" lang="da" hreflang="da" data-language="da"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#c8102e" /><path d="M6.8 0v12M0 6h18" stroke="#fff" stroke-width="1.8" /></svg>Dansk</a></li>
+<li><a href="uk/guide.html" lang="uk" hreflang="uk" data-language="uk"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#0057b7" /><path d="M0 6h18v6H0z" fill="#ffd700" /></svg>Українська</a></li>
+<li><a href="zh/guide.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#ee1c25" /><polygon points="3.00,1.10 3.44,2.39 4.81,2.41 3.71,3.23 4.12,4.54 3.00,3.75 1.88,4.54 2.29,3.23 1.19,2.41 2.56,2.39" fill="#ff0" /><path d="M6 1.2h.01M7.3 2.4h.01M7.3 4h.01M6 5.2h.01" stroke="#ff0" stroke-width="0.9" stroke-linecap="round" /></svg>简体中文</a></li>
+        </ul>
+      </details>
+      <button type="button" class="control scheme" data-labels="{&quot;system&quot;:{&quot;label&quot;:&quot;Color scheme: System&quot;,&quot;title&quot;:&quot;Color scheme: System. Click for Light.&quot;},&quot;light&quot;:{&quot;label&quot;:&quot;Color scheme: Light&quot;,&quot;title&quot;:&quot;Color scheme: Light. Click for Dark.&quot;},&quot;dark&quot;:{&quot;label&quot;:&quot;Color scheme: Dark&quot;,&quot;title&quot;:&quot;Color scheme: Dark. Click for System.&quot;}}" hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="system"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 2 A6 6 0 0 1 8 14 Z" fill="currentColor" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="light"><circle cx="8" cy="8" r="3" fill="currentColor" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="dark"><path d="M10.5 2.5 A6 6 0 1 0 13.5 10.5 A4.5 4.5 0 0 1 10.5 2.5 Z" fill="currentColor" /></svg></button>
+      <a class="cta" href="../">Playground</a>
+    </header>
+    <script>(function runControls(schemeKey, schemeEvent, storedLanguage) {
+	const button = document.querySelector("header .scheme");
+	const menu = document.querySelector("header .languages");
+	if (button === null || menu === null) return;
+	const labels = JSON.parse(button.dataset.labels ?? "{}");
+	const choices = Object.keys(labels);
+	const stored = () => {
+		try {
+			const choice = localStorage.getItem(schemeKey) ?? "";
+			return choices.includes(choice) ? choice : "system";
+		} catch {
+			return "system";
+		}
+	};
+	const store = (key, value) => {
+		try {
+			localStorage.setItem(key, value);
+		} catch {}
+	};
+	const show = () => {
+		const choice = stored();
+		button.dataset.choice = choice;
+		button.setAttribute("aria-label", labels[choice]?.label ?? "");
+		button.title = labels[choice]?.title ?? "";
+	};
+	show();
+	button.hidden = false;
+	button.addEventListener("click", () => {
+		store(schemeKey, choices[(choices.indexOf(stored()) + 1) % choices.length] ?? "system");
+		dispatchEvent(new Event(schemeEvent));
+		show();
+	});
+	addEventListener("storage", show);
+	const opener = menu.querySelector("summary");
+	const links = [...menu.querySelectorAll("a")];
+	for (const link of links) link.addEventListener("click", () => {
+		store(storedLanguage, link.dataset.language ?? "");
+	});
+	document.addEventListener("pointerdown", (event) => {
+		if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+	});
+	menu.addEventListener("keydown", (event) => {
+		const step = {
+			ArrowDown: 1,
+			ArrowUp: -1
+		}[event.key];
+		if (event.key === "Escape") {
+			menu.open = false;
+			opener?.focus();
+		} else if (step !== void 0 && menu.open) {
+			event.preventDefault();
+			const index = links.findIndex((link) => link === document.activeElement);
+			const next = index === -1 && step === -1 ? -1 : index + step;
+			links.at(next % links.length)?.focus();
+		}
+	});
+})("kopy-color-scheme", "kopy-color-scheme", "kopy-language");</script>
+    <div class="layout">
+      <nav class="sidebar" aria-label="Guide">
+        <ul>
+<li><a href="index.html">Run Python in your browser</a></li>
+<li><a href="guide.html" aria-current="page">Using the playground</a></li>
+<li><a href="graphics.html">Windows, drawings and games</a></li>
+<li><a href="python.html">What Python can do here</a></li>
+<li><a href="faq.html">Questions and answers</a></li>
+        </ul>
+      </nav>
+      <main>
+<h1 id="using-the-playground">Using the playground</h1>
+<p>The playground has three parts: the <strong>Files</strong> pane on the left, the <strong>editor</strong> with a tab for each script, and the <strong>console</strong>
+below it. On a phone they are three tabs: Files, Code and Console.</p>
+<p>Drag the lines between the three parts to resize them; the playground keeps their sizes. The two buttons at the left edge of the window hide
+and show the Files pane and the console. The console comes back when a script starts.</p>
+<p>The button with a globe in the top bar changes the language of the playground. The button next to it switches between the color scheme
+of your system, light and dark, and shows an icon of the one you chose; this guide has the same two buttons, and shares their
+choices with the playground.</p>
+<h2 id="run-and-stop">Run and stop</h2>
+<p>Press <strong>Run</strong>, or <strong>Ctrl+Enter</strong> (<strong>⌘+Enter</strong> on a Mac), to run the script of the open tab. The line under the console says when it
+finished and how long it took. While a script runs, the button becomes <strong>Stop</strong>: it raises <code>KeyboardInterrupt</code> in your program, as
+Ctrl+C does in a terminal, so a <code>try</code>/<code>finally</code> still runs. A program that does not end within a few seconds is ended without that,
+and pressing <strong>Stop</strong> again ends it at once.</p>
+<p>When something goes wrong, the console prints a traceback like CPython&#39;s, and the editor underlines the code that failed with the
+error&#39;s message:</p>
+<pre tabindex="0" class="kopy"><code>def average(numbers):
+    return sum(numbers) / len(numbers)
+
+print(average([3, 4, 5]))
+print(average([]))
+</code></pre>
+<p>The console keeps the last 5,000 lines of the output, or fewer when they are long, and follows its end until you scroll up. <strong>Clear</strong> empties it.</p>
+<h2 id="debugging">Debugging</h2>
+<p>A breakpoint pauses your program at a line, so that you can look at its variables. Click to the left of a line number, or press <strong>F9</strong>
+in the line, to set one on a line with code, and again to remove it. Then press <strong>Debug</strong>, which runs the script up to the first breakpoint. Without any
+breakpoint it pauses at the first line.</p>
+<p>While the program is paused, the editor highlights the line that runs next, and a panel above the console shows the variables and the
+call stack: the functions that called each other to get there. Select one of them to see the line it is at. The buttons of the panel
+make the program go on:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Button</th>
+<th>Key</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Continue</td>
+<td>F8</td>
+<td>Runs to the next breakpoint</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td>F8</td>
+<td>Pauses a program that runs, at its next line</td>
+</tr>
+<tr>
+<td>Step over</td>
+<td>F10</td>
+<td>Runs the line, with the functions it calls, and pauses again</td>
+</tr>
+<tr>
+<td>Step into</td>
+<td>F11</td>
+<td>Goes into the function that the line calls</td>
+</tr>
+<tr>
+<td>Step out</td>
+<td>Shift+F11</td>
+<td>Runs to the end of the function</td>
+</tr>
+<tr>
+<td>Stop</td>
+<td></td>
+<td>Ends the program</td>
+</tr>
+</tbody></table>
+<p>The debugger pauses only in your own files, so stepping into a function of the standard library goes on to your next line. The
+breakpoints are saved with your scripts. You can set and remove breakpoints while the program runs.</p>
+<p><strong>Pause</strong> shows where a program that does not end is. One that waits for input, or for a click in its window, pauses at the line it runs
+after that.</p>
+<h2 id="reading-input">Reading input</h2>
+<p><code>input()</code> waits for a line: type it in the field that appears in the console and press <strong>Enter</strong>. <strong>Ctrl+D</strong> on an empty line ends the
+input, so <code>input()</code> raises <code>EOFError</code>, as in a terminal.</p>
+<pre tabindex="0" class="kopy"><code>name = input(&quot;What is your name? &quot;)
+print(f&quot;Nice to meet you, {name}.&quot;)
+</code></pre>
+<h2 id="writing-code">Writing code</h2>
+<p>The editor is made for Python:</p>
+<ul>
+<li>it indents a block by four spaces after a line that ends with <code>:</code>;</li>
+<li>it completes names as you type: the names of your script, keywords, builtins, and the attributes of the modules you import, such as
+<code>math.sq</code> → <code>math.sqrt</code>;</li>
+<li><strong>Ctrl+F</strong> searches, the gutter numbers the lines and folds blocks, and brackets show their pair.</li>
+</ul>
+<h2 id="tabs-and-files">Tabs and files</h2>
+<p>Every tab shows a file. <strong>New script</strong> in the Files pane asks for a filename and suggests <code>module_1.py</code>, <code>module_2.py</code> and so on. The playground adds the .py suffix if needed.
+<strong>Import an example</strong> in the <strong>☰</strong> menu copies an example into its own folder and opens its entry script in a new tab. Close a tab with its <strong>×</strong> button, or select it and press <strong>Delete</strong>; the arrow keys move between
+tabs. Closing a tab keeps its file: select it in the Files pane to open it again. Closing the last tab leaves the editor empty until you
+open a file or start a new script. Choose <strong>Import file</strong> in the <strong>☰</strong> menu to open a local UTF-8 .py file in a new tab.
+The playground keeps a copy in the Files pane, adding a numbered suffix if the name is already in use.
+Select a .zip file with the same menu item to unpack it into a folder named after the archive.
+Choose <strong>Import directory</strong> to copy every file in a folder, including those in subfolders. Expand the imported folder in the Files pane to browse its contents.
+Choose <strong>Export all</strong> to download the playground’s files and folders as one ZIP archive.
+Right-click a folder to rename it, export it as a ZIP, or delete it and its contents.</p>
+<p>Every file is also a module. Rename a file to <code>helpers.py</code> from its menu in the Files pane, and <code>import helpers</code> in another tab: every
+run sees the latest code of every file.</p>
+<h2 id="files">Files</h2>
+<p>Your scripts and the files your programs write with <code>open()</code> live together in a private file system of your browser, which keeps them
+after a reload and is shared by all scripts of the playground. It is a good place for a high score or a saved game:</p>
+<pre tabindex="0"><code class="language-python">with open(&quot;visits.txt&quot;, &quot;a&quot;) as file:
+    file.write(&quot;visited\n&quot;)
+
+with open(&quot;visits.txt&quot;) as file:
+    print(&quot;You ran this script&quot;, len(file.readlines()), &quot;times&quot;)
+</code></pre>
+<p>The Files pane lists every file: select one to open it in a tab. Only a Python file runs; you can edit any other text file, and a file
+that is not text, such as a picture, can be exported instead. Right-click a file, or
+touch and hold it, for <strong>Run</strong> and <strong>Debug</strong>, which open a Python file in its tab and run it, <strong>Rename</strong>, <strong>Export</strong> and <strong>Delete</strong>. A program can change or delete your Python files too, and an open tab shows the new code after
+the run. Programs can also make, list and remove directories with <code>os</code> and <code>pathlib</code>. They cannot reach the files of your computer.</p>
+<h2 id="saving-and-sharing">Saving and sharing</h2>
+<p>Your scripts are saved in your browser as you type, and come back the next time you open the playground. To share a
+script, right-click its file in the Files pane, or touch and hold it, and choose <strong>Share</strong>. It makes a link: the code is compressed
+into the link itself, so no server stores it. Whoever opens the link gets the script in a new tab, next to their own scripts.</p>
+<p><strong>Delete all files</strong>, in the <strong>☰</strong> menu, deletes all your files, scripts included, closes every tab, stops a running script and clears the console; it asks
+first, as they cannot be brought back, and it is disabled when there are no files.</p>
+<h2 id="put-a-script-in-your-own-site">Put a script in your own site</h2>
+<p>A page of your own, such as a course or a blog, can show a script in a small editor that runs it. Add this line to the page once:</p>
+<pre tabindex="0"><code class="language-html">&lt;script src=&quot;https://wtrzcinski.github.io/kotlin-python-playground/embed.js&quot; async&gt;&lt;/script&gt;
+</code></pre>
+<p>Then give the class <code>kopy</code> to each block of code that should run:</p>
+<pre tabindex="0"><code class="language-html">&lt;pre class=&quot;kopy&quot;&gt;&lt;code&gt;print(&quot;Hello!&quot;)&lt;/code&gt;&lt;/pre&gt;
+</code></pre>
+<p>Visitors can change the code and run it. To run the blocks that a
+Markdown tool makes, which have no such class, add <code>data-selector=&quot;pre code.language-python&quot;</code> to the first line. The editors follow the
+color scheme of the system, unless that line also has <code>data-theme=&quot;light&quot;</code> or <code>data-theme=&quot;dark&quot;</code>.</p>
+<p>Many course platforms accept no scripts, but do accept an <code>iframe</code>. Make a link with <strong>Share</strong> and add <code>embed.html</code> before its <code>#</code>:</p>
+<pre tabindex="0"><code class="language-html">&lt;iframe src=&quot;https://wtrzcinski.github.io/kotlin-python-playground/embed.html#code=...&quot; title=&quot;Python&quot; width=&quot;100%&quot; height=&quot;400&quot;&gt;&lt;/iframe&gt;
+</code></pre>
+<p>Such a script starts with no files each time, and <code>input()</code> raises <code>EOFError</code>, because most sites cannot let it wait for a line.</p>
+<h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Keys</th>
+<th>What they do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ctrl+Enter, ⌘+Enter</td>
+<td>Run the script</td>
+</tr>
+<tr>
+<td>Ctrl+F, ⌘+F</td>
+<td>Search in the script</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Set or remove a breakpoint</td>
+</tr>
+<tr>
+<td>F8, F10, F11</td>
+<td>Continue, pause and step while you debug</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Send a line to <code>input()</code></td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>End the input</td>
+</tr>
+<tr>
+<td>← → Home End</td>
+<td>Move between tabs, when a tab has the focus</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Close the selected tab</td>
+</tr>
+</tbody></table>
+
+      </main>
+    </div>
+    <footer>
+      Free and open source under the MIT License · <a href="https://github.com/wtrzcinski/kotlin-python" rel="noopener">Source code on GitHub</a>
+    </footer>
+  </body>
+</html>

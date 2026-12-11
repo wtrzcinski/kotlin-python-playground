@@ -1,0 +1,1 @@
+import{t as e}from"../assets/crossOriginIsolation-DcJl6yPu.js";await e(new URL(`../service-worker.js`,import.meta.url));

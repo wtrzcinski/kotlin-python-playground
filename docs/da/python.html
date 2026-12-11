@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23f3b205'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%23161616'%3EPy%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <title>Hvad Python kan her · KoPy Playground</title>
+    <meta name="description" content="Playgrounden kører Python 3.15 på KoPy, sin egen fortolker, og ikke på CPython." />
+    <link rel="canonical" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/python.html" />
+    <link rel="alternate" hreflang="en" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/python.html" />
+    <link rel="alternate" hreflang="pl" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/pl/python.html" />
+    <link rel="alternate" hreflang="fr" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/fr/python.html" />
+    <link rel="alternate" hreflang="es" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/es/python.html" />
+    <link rel="alternate" hreflang="de" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/de/python.html" />
+    <link rel="alternate" hreflang="da" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/python.html" />
+    <link rel="alternate" hreflang="uk" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/python.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/zh/python.html" />
+    <link rel="alternate" hreflang="x-default" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/python.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="KoPy Playground" />
+    <meta property="og:title" content="Hvad Python kan her · KoPy Playground" />
+    <meta property="og:description" content="Playgrounden kører Python 3.15 på KoPy, sin egen fortolker, og ikke på CPython." />
+    <meta property="og:url" content="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/python.html" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Hvad Python kan her","description":"Playgrounden kører Python 3.15 på KoPy, sin egen fortolker, og ikke på CPython.","url":"https://wtrzcinski.github.io/kotlin-python-playground/docs/da/python.html","inLanguage":"da","isPartOf":{"@type":"WebSite","name":"KoPy Playground","url":"https://wtrzcinski.github.io/kotlin-python-playground/"}}</script>
+    <script>(function followColorScheme(key, event) {
+	const system = matchMedia("(prefers-color-scheme: light)");
+	const fixed = new URLSearchParams(location.hash.slice(1)).get("theme");
+	const apply = () => {
+		let choice = fixed;
+		try {
+			choice ??= localStorage.getItem(key);
+		} catch {}
+		const light = choice === "light" || choice !== "dark" && system.matches;
+		document.documentElement.dataset.theme = light ? "light" : "dark";
+	};
+	apply();
+	system.addEventListener("change", apply);
+	window.addEventListener("storage", (change) => {
+		if (change.key === key) apply();
+	});
+	addEventListener(event, apply);
+})("kopy-color-scheme", "kopy-color-scheme");</script>
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../isolation.js"></script>
+    <script src="../../embed.js" async></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span class="name">KoPy Playground</span></a>
+      <details class="languages">
+        <summary class="control" aria-label="Sprog" title="Sprog: Dansk">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="1.2"><circle cx="8" cy="8" r="6.5" /><ellipse cx="8" cy="8" rx="3" ry="6.5" /><path d="M1.5 8h13M2.5 4.5h11M2.5 11.5h11" /></g></svg>
+        </summary>
+        <ul>
+<li><a href="../python.html" lang="en" hreflang="en" data-language="en"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#012169" /><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.4" /><path d="M0 0l18 12M18 0L0 12" stroke="#c8102e" stroke-width="0.9" /><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="4" /><path d="M9 0v12M0 6h18" stroke="#c8102e" stroke-width="2.4" /></svg>English</a></li>
+<li><a href="../pl/python.html" lang="pl" hreflang="pl" data-language="pl"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#fff" /><path d="M0 6h18v6H0z" fill="#dc143c" /></svg>Polski</a></li>
+<li><a href="../fr/python.html" lang="fr" hreflang="fr" data-language="fr"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h6v12H0z" fill="#0055a4" /><path d="M6 0h6v12H6z" fill="#fff" /><path d="M12 0h6v12h-6z" fill="#ef4135" /></svg>Français</a></li>
+<li><a href="../es/python.html" lang="es" hreflang="es" data-language="es"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#aa151b" /><path d="M0 3h18v6H0z" fill="#f1bf00" /></svg>Español</a></li>
+<li><a href="../de/python.html" lang="de" hreflang="de" data-language="de"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v4H0z" /><path d="M0 4h18v4H0z" fill="#d00" /><path d="M0 8h18v4H0z" fill="#ffce00" /></svg>Deutsch</a></li>
+<li><a href="../da/python.html" lang="da" hreflang="da" data-language="da" aria-current="true"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#c8102e" /><path d="M6.8 0v12M0 6h18" stroke="#fff" stroke-width="1.8" /></svg>Dansk</a></li>
+<li><a href="../uk/python.html" lang="uk" hreflang="uk" data-language="uk"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#0057b7" /><path d="M0 6h18v6H0z" fill="#ffd700" /></svg>Українська</a></li>
+<li><a href="../zh/python.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#ee1c25" /><polygon points="3.00,1.10 3.44,2.39 4.81,2.41 3.71,3.23 4.12,4.54 3.00,3.75 1.88,4.54 2.29,3.23 1.19,2.41 2.56,2.39" fill="#ff0" /><path d="M6 1.2h.01M7.3 2.4h.01M7.3 4h.01M6 5.2h.01" stroke="#ff0" stroke-width="0.9" stroke-linecap="round" /></svg>简体中文</a></li>
+        </ul>
+      </details>
+      <button type="button" class="control scheme" data-labels="{&quot;system&quot;:{&quot;label&quot;:&quot;Farvetema: system&quot;,&quot;title&quot;:&quot;Farvetema: system. Klik for at skifte til: lyst.&quot;},&quot;light&quot;:{&quot;label&quot;:&quot;Farvetema: lyst&quot;,&quot;title&quot;:&quot;Farvetema: lyst. Klik for at skifte til: mørkt.&quot;},&quot;dark&quot;:{&quot;label&quot;:&quot;Farvetema: mørkt&quot;,&quot;title&quot;:&quot;Farvetema: mørkt. Klik for at skifte til: system.&quot;}}" hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="system"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 2 A6 6 0 0 1 8 14 Z" fill="currentColor" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="light"><circle cx="8" cy="8" r="3" fill="currentColor" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="dark"><path d="M10.5 2.5 A6 6 0 1 0 13.5 10.5 A4.5 4.5 0 0 1 10.5 2.5 Z" fill="currentColor" /></svg></button>
+      <a class="cta" href="../../">Playground</a>
+    </header>
+    <script>(function runControls(schemeKey, schemeEvent, storedLanguage) {
+	const button = document.querySelector("header .scheme");
+	const menu = document.querySelector("header .languages");
+	if (button === null || menu === null) return;
+	const labels = JSON.parse(button.dataset.labels ?? "{}");
+	const choices = Object.keys(labels);
+	const stored = () => {
+		try {
+			const choice = localStorage.getItem(schemeKey) ?? "";
+			return choices.includes(choice) ? choice : "system";
+		} catch {
+			return "system";
+		}
+	};
+	const store = (key, value) => {
+		try {
+			localStorage.setItem(key, value);
+		} catch {}
+	};
+	const show = () => {
+		const choice = stored();
+		button.dataset.choice = choice;
+		button.setAttribute("aria-label", labels[choice]?.label ?? "");
+		button.title = labels[choice]?.title ?? "";
+	};
+	show();
+	button.hidden = false;
+	button.addEventListener("click", () => {
+		store(schemeKey, choices[(choices.indexOf(stored()) + 1) % choices.length] ?? "system");
+		dispatchEvent(new Event(schemeEvent));
+		show();
+	});
+	addEventListener("storage", show);
+	const opener = menu.querySelector("summary");
+	const links = [...menu.querySelectorAll("a")];
+	for (const link of links) link.addEventListener("click", () => {
+		store(storedLanguage, link.dataset.language ?? "");
+	});
+	document.addEventListener("pointerdown", (event) => {
+		if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+	});
+	menu.addEventListener("keydown", (event) => {
+		const step = {
+			ArrowDown: 1,
+			ArrowUp: -1
+		}[event.key];
+		if (event.key === "Escape") {
+			menu.open = false;
+			opener?.focus();
+		} else if (step !== void 0 && menu.open) {
+			event.preventDefault();
+			const index = links.findIndex((link) => link === document.activeElement);
+			const next = index === -1 && step === -1 ? -1 : index + step;
+			links.at(next % links.length)?.focus();
+		}
+	});
+})("kopy-color-scheme", "kopy-color-scheme", "kopy-language");</script>
+    <div class="layout">
+      <nav class="sidebar" aria-label="Vejledning">
+        <ul>
+<li><a href="../da/index.html">Kør Python i din browser</a></li>
+<li><a href="../da/guide.html">Sådan bruger du playgrounden</a></li>
+<li><a href="../da/graphics.html">Vinduer, tegninger og spil</a></li>
+<li><a href="../da/python.html" aria-current="page">Hvad Python kan her</a></li>
+<li><a href="../da/faq.html">Spørgsmål og svar</a></li>
+        </ul>
+      </nav>
+      <main>
+<h1 id="hvad-python-kan-her">Hvad Python kan her</h1>
+<p>Playgrounden kører Python 3.15 på KoPy, sin egen fortolker, og ikke på CPython. De fleste programmer, der er skrevet til Python, kører
+uændret, med de samme resultater og de samme fejlmeddelelser.</p>
+<h2 id="sproget">Sproget</h2>
+<p>Klasser med nedarvning, <code>super()</code>, properties og <code>dataclasses</code>; generatorer, comprehensions og <code>match</code>; f-strenge, closures og dekoratorer;
+<code>async</code>/<code>await</code>; undtagelser og undtagelsesgrupper; typeangivelser; heltal, der er så store, som du har brug for. Dette program bruger flere af
+dem:</p>
+<pre tabindex="0" class="kopy"><code>from dataclasses import dataclass
+from collections import Counter
+
+@dataclass
+class Order:
+    item: str
+    quantity: int
+    price: float
+
+orders = [Order(&quot;apple&quot;, 3, 0.5), Order(&quot;pear&quot;, 2, 0.75), Order(&quot;apple&quot;, 1, 0.5)]
+
+def describe(order):
+    match order:
+        case Order(quantity=1, item=item):
+            return f&quot;one {item}&quot;
+        case Order(item=item, quantity=quantity):
+            return f&quot;{quantity} × {item}&quot;
+
+print([describe(order) for order in orders])
+print(Counter(order.item for order in orders).most_common(1))
+print(f&quot;total: {sum(o.quantity * o.price for o in orders):.2f}&quot;)
+</code></pre>
+<h2 id="standardbiblioteket">Standardbiblioteket</h2>
+<p>Mange moduler er CPythons egne filer. Du kan blandt andet importere:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Til</th>
+<th>Moduler</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tekst</td>
+<td><code>re</code>, <code>string</code>, <code>textwrap</code>, <code>difflib</code>, <code>json</code>, <code>csv</code>, <code>tomllib</code>, <code>html</code>, <code>xml.etree.ElementTree</code></td>
+</tr>
+<tr>
+<td>Tal</td>
+<td><code>math</code>, <code>random</code>, <code>statistics</code>, <code>decimal</code>, <code>fractions</code>, <code>numpy</code></td>
+</tr>
+<tr>
+<td>Data</td>
+<td><code>collections</code>, <code>dataclasses</code>, <code>enum</code>, <code>heapq</code>, <code>bisect</code>, <code>itertools</code>, <code>functools</code>, <code>operator</code>, <code>copy</code>, <code>pickle</code></td>
+</tr>
+<tr>
+<td>Typer</td>
+<td><code>typing</code>, <code>abc</code>, <code>types</code>, <code>inspect</code></td>
+</tr>
+<tr>
+<td>Filer og tid</td>
+<td><code>os</code>, <code>pathlib</code>, <code>shutil</code>, <code>glob</code>, <code>io</code>, <code>tempfile</code>, <code>time</code>, <code>datetime</code></td>
+</tr>
+<tr>
+<td>Programmer</td>
+<td><code>argparse</code>, <code>logging</code>, <code>unittest</code>, <code>doctest</code>, <code>asyncio</code>, <code>contextlib</code>, <code>warnings</code></td>
+</tr>
+<tr>
+<td>Grafik</td>
+<td><code>tkinter</code>, <code>turtle</code></td>
+</tr>
+<tr>
+<td>Kodning</td>
+<td><code>base64</code>, <code>hashlib</code>, <code>hmac</code>, <code>struct</code>, <code>binascii</code></td>
+</tr>
+</tbody></table>
+<pre tabindex="0" class="kopy"><code>import json
+import math
+import random
+import re
+
+random.seed(42)
+print(random.randint(1, 100), round(math.tau, 4))
+print(re.findall(r&quot;\d+&quot;, &quot;3 apples and 12 pears&quot;))
+print(json.dumps({&quot;name&quot;: &quot;KoPy&quot;, &quot;languages&quot;: [&quot;Python&quot;, &quot;Kotlin&quot;]}))
+print(2 ** 100)
+</code></pre>
+<p><code>random.seed()</code> giver de samme tal som CPython, så et program med en fast startværdi skriver de samme resultater.</p>
+<h2 id="det-findes-ikke-her">Det findes ikke her</h2>
+<ul>
+<li><strong>Pakker fra PyPI</strong>, f.eks. pandas eller requests: playgrounden har ikke <code>pip</code>, og pakker skrevet i C kan ikke køre i den. NumPy findes
+delvist, skrevet på ny til KoPy.</li>
+<li><strong>Netværket og andre programmer</strong>: <code>socket</code>, <code>urllib.request</code>, <code>http</code> og <code>subprocess</code> kræver det, som en webside ikke har lov til.</li>
+<li><strong>Tråde</strong>: et program kører på én tråd, så <code>threading.Thread.start()</code> nægter at starte en til; i stedet kan <code>asyncio</code> køre flere opgaver
+sammen.</li>
+<li><strong>Nogle moduler</strong>: blandt andre <code>sqlite3</code>, <code>ctypes</code>, <code>gzip</code> og <code>email</code>.</li>
+</ul>
+<p>Projektet har på engelsk den <a href="https://github.com/wtrzcinski/kotlin-python/blob/main/docs/compliance/differences.md" rel="noopener">fulde liste over forskelle fra CPython</a>
+og en liste over, <a href="https://github.com/wtrzcinski/kotlin-python/blob/main/docs/compliance/builtins.md" rel="noopener">hvad hvert modul understøtter</a>.</p>
+<h2 id="hastighed">Hastighed</h2>
+<p>KoPy fortolker dit program i WebAssembly, så det er langsommere end CPython på din computer: hurtigt nok til at lære, løse opgaver, tegne og lave
+små spil, men ikke til tunge beregninger. Ved det første besøg hentes fortolkeren; senere besøg tager den fra browserens cache.</p>
+
+      </main>
+    </div>
+    <footer>
+      Gratis og open source under MIT-licensen · <a href="https://github.com/wtrzcinski/kotlin-python" rel="noopener">Kildekode på GitHub</a>
+    </footer>
+  </body>
+</html>

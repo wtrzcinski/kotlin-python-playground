@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23f3b205'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%23161616'%3EPy%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <title>Sådan bruger du playgrounden · KoPy Playground</title>
+    <meta name="description" content="Playgrounden har tre dele: panelet Filer til venstre, editoren med en fane for hvert script og konsollen nedenunder." />
+    <link rel="canonical" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/guide.html" />
+    <link rel="alternate" hreflang="en" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <link rel="alternate" hreflang="pl" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/pl/guide.html" />
+    <link rel="alternate" hreflang="fr" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/fr/guide.html" />
+    <link rel="alternate" hreflang="es" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/es/guide.html" />
+    <link rel="alternate" hreflang="de" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/de/guide.html" />
+    <link rel="alternate" hreflang="da" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/guide.html" />
+    <link rel="alternate" hreflang="uk" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/guide.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/zh/guide.html" />
+    <link rel="alternate" hreflang="x-default" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="KoPy Playground" />
+    <meta property="og:title" content="Sådan bruger du playgrounden · KoPy Playground" />
+    <meta property="og:description" content="Playgrounden har tre dele: panelet Filer til venstre, editoren med en fane for hvert script og konsollen nedenunder." />
+    <meta property="og:url" content="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/guide.html" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Sådan bruger du playgrounden","description":"Playgrounden har tre dele: panelet Filer til venstre, editoren med en fane for hvert script og konsollen nedenunder.","url":"https://wtrzcinski.github.io/kotlin-python-playground/docs/da/guide.html","inLanguage":"da","isPartOf":{"@type":"WebSite","name":"KoPy Playground","url":"https://wtrzcinski.github.io/kotlin-python-playground/"}}</script>
+    <script>(function followColorScheme(key, event) {
+	const system = matchMedia("(prefers-color-scheme: light)");
+	const fixed = new URLSearchParams(location.hash.slice(1)).get("theme");
+	const apply = () => {
+		let choice = fixed;
+		try {
+			choice ??= localStorage.getItem(key);
+		} catch {}
+		const light = choice === "light" || choice !== "dark" && system.matches;
+		document.documentElement.dataset.theme = light ? "light" : "dark";
+	};
+	apply();
+	system.addEventListener("change", apply);
+	window.addEventListener("storage", (change) => {
+		if (change.key === key) apply();
+	});
+	addEventListener(event, apply);
+})("kopy-color-scheme", "kopy-color-scheme");</script>
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../isolation.js"></script>
+    <script src="../../embed.js" async></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span class="name">KoPy Playground</span></a>
+      <details class="languages">
+        <summary class="control" aria-label="Sprog" title="Sprog: Dansk">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="1.2"><circle cx="8" cy="8" r="6.5" /><ellipse cx="8" cy="8" rx="3" ry="6.5" /><path d="M1.5 8h13M2.5 4.5h11M2.5 11.5h11" /></g></svg>
+        </summary>
+        <ul>
+<li><a href="../guide.html" lang="en" hreflang="en" data-language="en"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#012169" /><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.4" /><path d="M0 0l18 12M18 0L0 12" stroke="#c8102e" stroke-width="0.9" /><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="4" /><path d="M9 0v12M0 6h18" stroke="#c8102e" stroke-width="2.4" /></svg>English</a></li>
+<li><a href="../pl/guide.html" lang="pl" hreflang="pl" data-language="pl"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#fff" /><path d="M0 6h18v6H0z" fill="#dc143c" /></svg>Polski</a></li>
+<li><a href="../fr/guide.html" lang="fr" hreflang="fr" data-language="fr"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h6v12H0z" fill="#0055a4" /><path d="M6 0h6v12H6z" fill="#fff" /><path d="M12 0h6v12h-6z" fill="#ef4135" /></svg>Français</a></li>
+<li><a href="../es/guide.html" lang="es" hreflang="es" data-language="es"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#aa151b" /><path d="M0 3h18v6H0z" fill="#f1bf00" /></svg>Español</a></li>
+<li><a href="../de/guide.html" lang="de" hreflang="de" data-language="de"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v4H0z" /><path d="M0 4h18v4H0z" fill="#d00" /><path d="M0 8h18v4H0z" fill="#ffce00" /></svg>Deutsch</a></li>
+<li><a href="../da/guide.html" lang="da" hreflang="da" data-language="da" aria-current="true"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#c8102e" /><path d="M6.8 0v12M0 6h18" stroke="#fff" stroke-width="1.8" /></svg>Dansk</a></li>
+<li><a href="../uk/guide.html" lang="uk" hreflang="uk" data-language="uk"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#0057b7" /><path d="M0 6h18v6H0z" fill="#ffd700" /></svg>Українська</a></li>
+<li><a href="../zh/guide.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#ee1c25" /><polygon points="3.00,1.10 3.44,2.39 4.81,2.41 3.71,3.23 4.12,4.54 3.00,3.75 1.88,4.54 2.29,3.23 1.19,2.41 2.56,2.39" fill="#ff0" /><path d="M6 1.2h.01M7.3 2.4h.01M7.3 4h.01M6 5.2h.01" stroke="#ff0" stroke-width="0.9" stroke-linecap="round" /></svg>简体中文</a></li>
+        </ul>
+      </details>
+      <button type="button" class="control scheme" data-labels="{&quot;system&quot;:{&quot;label&quot;:&quot;Farvetema: system&quot;,&quot;title&quot;:&quot;Farvetema: system. Klik for at skifte til: lyst.&quot;},&quot;light&quot;:{&quot;label&quot;:&quot;Farvetema: lyst&quot;,&quot;title&quot;:&quot;Farvetema: lyst. Klik for at skifte til: mørkt.&quot;},&quot;dark&quot;:{&quot;label&quot;:&quot;Farvetema: mørkt&quot;,&quot;title&quot;:&quot;Farvetema: mørkt. Klik for at skifte til: system.&quot;}}" hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="system"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 2 A6 6 0 0 1 8 14 Z" fill="currentColor" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="light"><circle cx="8" cy="8" r="3" fill="currentColor" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="dark"><path d="M10.5 2.5 A6 6 0 1 0 13.5 10.5 A4.5 4.5 0 0 1 10.5 2.5 Z" fill="currentColor" /></svg></button>
+      <a class="cta" href="../../">Playground</a>
+    </header>
+    <script>(function runControls(schemeKey, schemeEvent, storedLanguage) {
+	const button = document.querySelector("header .scheme");
+	const menu = document.querySelector("header .languages");
+	if (button === null || menu === null) return;
+	const labels = JSON.parse(button.dataset.labels ?? "{}");
+	const choices = Object.keys(labels);
+	const stored = () => {
+		try {
+			const choice = localStorage.getItem(schemeKey) ?? "";
+			return choices.includes(choice) ? choice : "system";
+		} catch {
+			return "system";
+		}
+	};
+	const store = (key, value) => {
+		try {
+			localStorage.setItem(key, value);
+		} catch {}
+	};
+	const show = () => {
+		const choice = stored();
+		button.dataset.choice = choice;
+		button.setAttribute("aria-label", labels[choice]?.label ?? "");
+		button.title = labels[choice]?.title ?? "";
+	};
+	show();
+	button.hidden = false;
+	button.addEventListener("click", () => {
+		store(schemeKey, choices[(choices.indexOf(stored()) + 1) % choices.length] ?? "system");
+		dispatchEvent(new Event(schemeEvent));
+		show();
+	});
+	addEventListener("storage", show);
+	const opener = menu.querySelector("summary");
+	const links = [...menu.querySelectorAll("a")];
+	for (const link of links) link.addEventListener("click", () => {
+		store(storedLanguage, link.dataset.language ?? "");
+	});
+	document.addEventListener("pointerdown", (event) => {
+		if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+	});
+	menu.addEventListener("keydown", (event) => {
+		const step = {
+			ArrowDown: 1,
+			ArrowUp: -1
+		}[event.key];
+		if (event.key === "Escape") {
+			menu.open = false;
+			opener?.focus();
+		} else if (step !== void 0 && menu.open) {
+			event.preventDefault();
+			const index = links.findIndex((link) => link === document.activeElement);
+			const next = index === -1 && step === -1 ? -1 : index + step;
+			links.at(next % links.length)?.focus();
+		}
+	});
+})("kopy-color-scheme", "kopy-color-scheme", "kopy-language");</script>
+    <div class="layout">
+      <nav class="sidebar" aria-label="Vejledning">
+        <ul>
+<li><a href="../da/index.html">Kør Python i din browser</a></li>
+<li><a href="../da/guide.html" aria-current="page">Sådan bruger du playgrounden</a></li>
+<li><a href="../da/graphics.html">Vinduer, tegninger og spil</a></li>
+<li><a href="../da/python.html">Hvad Python kan her</a></li>
+<li><a href="../da/faq.html">Spørgsmål og svar</a></li>
+        </ul>
+      </nav>
+      <main>
+<h1 id="sådan-bruger-du-playgrounden">Sådan bruger du playgrounden</h1>
+<p>Playgrounden har tre dele: panelet <strong>Filer</strong> til venstre, <strong>editoren</strong> med en fane for hvert script og <strong>konsollen</strong> nedenunder. På en
+telefon er det tre faner: Filer, Kode og Konsol.</p>
+<p>Træk i linjerne mellem de tre dele for at ændre deres størrelse; playgrounden husker den. De to knapper i venstre kant af vinduet skjuler og
+viser panelet Filer og konsollen. Konsollen kommer tilbage, når et script starter.</p>
+<p>Knappen med en globus i den øverste bjælke skifter sproget i playgrounden. Knappen ved siden af skifter mellem dit systems farvetema, lyst
+og mørkt og viser et ikon for det, du har valgt; denne vejledning har de samme to knapper og deler valgene med playgrounden.</p>
+<h2 id="kør-og-stop">Kør og stop</h2>
+<p>Tryk på <strong>Kør</strong> eller <strong>Ctrl+Enter</strong> (<strong>⌘+Enter</strong> på en Mac) for at køre scriptet i den åbne fane. Linjen under konsollen viser, hvornår det
+blev færdigt, og hvor lang tid det tog. Mens et script kører, bliver knappen til <strong>Stop</strong>: den udløser <code>KeyboardInterrupt</code> i dit program,
+ligesom Ctrl+C gør i en terminal, så et <code>try</code>/<code>finally</code> stadig bliver kørt. Et program, der ikke slutter inden for få sekunder, bliver afsluttet
+uden det, og et nyt tryk på <strong>Stop</strong> afslutter det med det samme.</p>
+<p>Når noget går galt, skriver konsollen en traceback som CPythons, og editoren understreger den kode, der fejlede, med fejlmeddelelsen:</p>
+<pre tabindex="0" class="kopy"><code>def average(numbers):
+    return sum(numbers) / len(numbers)
+
+print(average([3, 4, 5]))
+print(average([]))
+</code></pre>
+<p>Konsollen beholder de seneste 5.000 linjer af outputtet, eller færre, når de er lange, og følger slutningen, indtil du ruller op. <strong>Ryd</strong>
+tømmer den.</p>
+<h2 id="fejlsøgning">Fejlsøgning</h2>
+<p>Et breakpoint sætter dit program på pause på en linje, så du kan se på dets variabler. Klik til venstre for et linjenummer, eller tryk på
+<strong>F9</strong> på linjen, for at sætte et på en linje med kode, og igen for at fjerne det. Tryk så på <strong>Fejlsøg</strong>, som kører scriptet til det første
+breakpoint. Uden et breakpoint sættes det på pause på den første linje.</p>
+<p>Mens programmet er på pause, fremhæver editoren den linje, der køres som den næste, og et panel over konsollen viser variablerne og
+kaldstakken: de funktioner, der kaldte hinanden for at nå hertil. Vælg en af dem for at se dens linje. Panelets knapper får programmet til
+at køre videre:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Knap</th>
+<th>Tast</th>
+<th>Hvad den gør</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Fortsæt</td>
+<td>F8</td>
+<td>Kører til det næste breakpoint</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td>F8</td>
+<td>Sætter et program, der kører, på pause på dets næste linje</td>
+</tr>
+<tr>
+<td>Trin over</td>
+<td>F10</td>
+<td>Kører linjen med de funktioner, den kalder, og sætter på pause igen</td>
+</tr>
+<tr>
+<td>Trin ind</td>
+<td>F11</td>
+<td>Går ind i den funktion, linjen kalder</td>
+</tr>
+<tr>
+<td>Trin ud</td>
+<td>Shift+F11</td>
+<td>Kører til slutningen af funktionen</td>
+</tr>
+<tr>
+<td>Stop</td>
+<td></td>
+<td>Afslutter programmet</td>
+</tr>
+</tbody></table>
+<p>Fejlsøgeren holder kun pause i dine egne filer, så et trin ind i en funktion fra standardbiblioteket fører til din næste linje. Dine
+breakpoints gemmes sammen med dine scripts. Du kan sætte og fjerne dem, mens programmet kører.</p>
+<p><strong>Pause</strong> viser, hvor et program, der ikke slutter, er nået til. Et program, der venter på input eller på et klik i sit vindue, sættes på pause
+på den linje, det kører bagefter.</p>
+<h2 id="læs-input">Læs input</h2>
+<p><code>input()</code> venter på en linje: skriv den i feltet, der dukker op i konsollen, og tryk på <strong>Enter</strong>. <strong>Ctrl+D</strong> på en tom linje afslutter
+inputtet, så <code>input()</code> udløser <code>EOFError</code>, ligesom i en terminal.</p>
+<pre tabindex="0" class="kopy"><code>name = input(&quot;What is your name? &quot;)
+print(f&quot;Nice to meet you, {name}.&quot;)
+</code></pre>
+<h2 id="skriv-kode">Skriv kode</h2>
+<p>Editoren er lavet til Python:</p>
+<ul>
+<li>den indrykker en blok med fire mellemrum efter en linje, der slutter med <code>:</code>;</li>
+<li>den foreslår navne, mens du skriver: navnene i dit script, nøgleord, indbyggede funktioner og attributterne i de moduler, du importerer,
+f.eks. <code>math.sq</code> → <code>math.sqrt</code>;</li>
+<li><strong>Ctrl+F</strong> søger, margenen nummererer linjerne og folder blokke sammen, og parenteser viser deres makker.</li>
+</ul>
+<h2 id="faner-og-filer">Faner og filer</h2>
+<p>Hver fane viser en fil: <strong>Nyt script</strong> åbner en ny Python-fil med navnet <code>module_1.py</code>, <code>module_2.py</code> og så videre, og <strong>Åbn et eksempel</strong> i
+menuen <strong>☰</strong> åbner et eksempel i en ny fane. Luk en fane med dens <strong>×</strong>-knap, eller vælg den, og tryk på <strong>Delete</strong>; piletasterne flytter
+mellem fanerne. Når du lukker en fane, bliver dens fil bevaret: vælg den i panelet Filer for at åbne den igen. Når den sidste fane er lukket, er
+editoren tom, indtil du åbner en fil eller opretter et nyt script.</p>
+<p>Hver fil er også et modul. Omdøb en fil til <code>helpers.py</code> fra dens menu i panelet Filer, og skriv <code>import helpers</code> i en anden fane: hver kørsel
+ser den nyeste kode i alle filer.</p>
+<h2 id="filer">Filer</h2>
+<p>Dine scripts og de filer, dine programmer skriver med <code>open()</code>, ligger sammen i et privat filsystem i din browser, som bevarer dem efter en
+genindlæsning, og som alle scripts i playgrounden deler. Det er et godt sted til en rekord eller et gemt spil:</p>
+<pre tabindex="0"><code class="language-python">with open(&quot;visits.txt&quot;, &quot;a&quot;) as file:
+    file.write(&quot;visited\n&quot;)
+
+with open(&quot;visits.txt&quot;) as file:
+    print(&quot;You ran this script&quot;, len(file.readlines()), &quot;times&quot;)
+</code></pre>
+<p>Panelet Filer viser alle filer: vælg en for at åbne den i en fane. Kun Python-filer kan køres; alle andre tekstfiler kan redigeres, og en fil,
+der ikke er tekst, f.eks. et billede, kan eksporteres. Højreklik på en fil, eller tryk på den, og hold den nede, for <strong>Kør</strong> og <strong>Fejlsøg</strong>, som
+åbner en Python-fil i dens fane og kører den, <strong>Omdøb</strong>, <strong>Eksportér</strong> og <strong>Slet</strong>. Et program kan også ændre eller slette dine Python-filer, og
+en åben fane viser den nye kode efter kørslen. Programmer kan også oprette, vise og fjerne mapper med <code>os</code> og <code>pathlib</code>. De kan ikke få adgang
+til filerne på din computer.</p>
+<h2 id="gem-og-del">Gem og del</h2>
+<p>Dine scripts gemmes i din browser, mens du skriver, og er der igen, næste gang du åbner playgrounden. Højreklik på et scripts fil i panelet
+Filer, eller tryk på den, og hold den nede, og vælg <strong>Del</strong> for at dele det. Det laver et link: koden er komprimeret ind i selve linket, så ingen
+server gemmer den. Den, der åbner linket, får scriptet i en ny fane ved siden af sine egne scripts.</p>
+<p><strong>Slet alle filer</strong> i menuen <strong>☰</strong> sletter alle dine filer, også scripts, lukker alle faner, stopper et script, der kører, og rydder konsollen. Den
+spørger først, fordi filerne ikke kan hentes tilbage, og den er slået fra, når der ingen filer er.</p>
+<h2 id="sæt-et-script-ind-på-din-egen-side">Sæt et script ind på din egen side</h2>
+<p>En af dine egne sider, f.eks. et kursus eller en blog, kan vise et script i en lille editor, der kører det. Føj denne linje til siden én gang:</p>
+<pre tabindex="0"><code class="language-html">&lt;script src=&quot;https://wtrzcinski.github.io/kotlin-python-playground/embed.js&quot; async&gt;&lt;/script&gt;
+</code></pre>
+<p>Giv derefter klassen <code>kopy</code> til hver kodeblok, der skal kunne køre:</p>
+<pre tabindex="0"><code class="language-html">&lt;pre class=&quot;kopy&quot;&gt;&lt;code&gt;print(&quot;Hello!&quot;)&lt;/code&gt;&lt;/pre&gt;
+</code></pre>
+<p>Besøgende kan ændre koden og køre den. Hvis blokkene kommer fra et
+Markdown-værktøj og ikke har klassen, så føj <code>data-selector=&quot;pre code.language-python&quot;</code> til den første linje. Editorerne følger systemets
+farver, medmindre linjen også har <code>data-theme=&quot;light&quot;</code> eller <code>data-theme=&quot;dark&quot;</code>.</p>
+<p>Mange kursusplatforme tillader ikke scripts, men gerne en <code>iframe</code>. Lav et link med <strong>Del</strong>, og sæt <code>embed.html</code> ind før dets <code>#</code>:</p>
+<pre tabindex="0"><code class="language-html">&lt;iframe src=&quot;https://wtrzcinski.github.io/kotlin-python-playground/embed.html#code=...&quot; title=&quot;Python&quot; width=&quot;100%&quot; height=&quot;400&quot;&gt;&lt;/iframe&gt;
+</code></pre>
+<p>Sådan et script starter hver gang uden filer, og <code>input()</code> udløser <code>EOFError</code>, fordi det på de fleste sider ikke kan vente på en linje.</p>
+<h2 id="tastaturgenveje">Tastaturgenveje</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Taster</th>
+<th>Hvad de gør</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ctrl+Enter, ⌘+Enter</td>
+<td>Kører scriptet</td>
+</tr>
+<tr>
+<td>Ctrl+F, ⌘+F</td>
+<td>Søger i scriptet</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Sætter eller fjerner et breakpoint</td>
+</tr>
+<tr>
+<td>F8, F10, F11</td>
+<td>Fortsætter, holder pause og går trin for trin</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Sender en linje til <code>input()</code></td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Afslutter inputtet</td>
+</tr>
+<tr>
+<td>← → Home End</td>
+<td>Flytter mellem faner, når en fane har fokus</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Lukker den valgte fane</td>
+</tr>
+</tbody></table>
+
+      </main>
+    </div>
+    <footer>
+      Gratis og open source under MIT-licensen · <a href="https://github.com/wtrzcinski/kotlin-python" rel="noopener">Kildekode på GitHub</a>
+    </footer>
+  </body>
+</html>

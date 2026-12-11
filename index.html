@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Write and run Python online in your browser, free and with no install or sign-up. Draw with turtle, build tkinter apps and games, save files, work offline and share your code with a link."
+    />
+    <title>Python Online Editor: Run Python in Your Browser · KoPy Playground</title>
+    <script type="module" crossorigin src="./assets/index-CdawfUUP.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/codemirror-BDbzOCzc.js">
+    <link rel="modulepreload" crossorigin href="./assets/scriptRunner-BPMAi2Cc.js">
+    <link rel="modulepreload" crossorigin href="./assets/crossOriginIsolation-DcJl6yPu.js">
+    <link rel="stylesheet" crossorigin href="./assets/scriptRunner-BexeEjVs.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CFTY4MZE.css">
+    <script>(function followColorScheme(key, event) {
+	const system = matchMedia("(prefers-color-scheme: light)");
+	const fixed = new URLSearchParams(location.hash.slice(1)).get("theme");
+	const apply = () => {
+		let choice = fixed;
+		try {
+			choice ??= localStorage.getItem(key);
+		} catch {}
+		const light = choice === "light" || choice !== "dark" && system.matches;
+		document.documentElement.dataset.theme = light ? "light" : "dark";
+	};
+	apply();
+	system.addEventListener("change", apply);
+	window.addEventListener("storage", (change) => {
+		if (change.key === key) apply();
+	});
+	addEventListener(event, apply);
+})("kopy-color-scheme", "kopy-color-scheme");</script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D&#39;http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg&#39;%20viewBox%3D&#39;0%200%2032%2032&#39;%3E%3Crect%20width%3D&#39;32&#39;%20height%3D&#39;32&#39;%20rx%3D&#39;7&#39;%20fill%3D&#39;%23f3b205&#39;%2F%3E%3Ctext%20x%3D&#39;16&#39;%20y%3D&#39;22&#39;%20font-family%3D&#39;sans-serif&#39;%20font-size%3D&#39;15&#39;%20font-weight%3D&#39;bold&#39;%20text-anchor%3D&#39;middle&#39;%20fill%3D&#39;%23161616&#39;%3EPy%3C%2Ftext%3E%3C%2Fsvg%3E">
+    <link rel="canonical" href="https://wtrzcinski.github.io/kotlin-python-playground/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="KoPy Playground">
+    <meta property="og:title" content="Python Online Editor: Run Python in Your Browser · KoPy Playground">
+    <meta property="og:description" content="Write and run Python online in your browser, free and with no install or sign-up. Draw with turtle, build tkinter apps and games, save files, work offline and share your code with a link.">
+    <meta property="og:url" content="https://wtrzcinski.github.io/kotlin-python-playground/">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"KoPy Playground","url":"https://wtrzcinski.github.io/kotlin-python-playground/","description":"Write and run Python online in your browser, free and with no install or sign-up. Draw with turtle, build tkinter apps and games, save files, work offline and share your code with a link.","applicationCategory":"DeveloperApplication","operatingSystem":"Any","browserRequirements":"Requires a browser with WebAssembly","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT"}</script>
+  </head>
+  <body>
+    <main id="app">
+      <div class="intro">
+        <h1>Run Python in your browser</h1>
+        <p>
+          KoPy Playground is a free online Python editor: write a script, press Run and see the result, with nothing to install. Draw with
+          turtle, build tkinter apps and games, save files, work offline and share your code with a link.
+        </p>
+        <p><a href="docs/">Read the guide</a></p>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23f3b205'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%23161616'%3EPy%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <title>Як користуватися playground · KoPy Playground</title>
+    <meta name="description" content="Playground має три частини: панель Файли ліворуч, редактор із вкладкою для кожного скрипту та консоль під ними." />
+    <link rel="canonical" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/guide.html" />
+    <link rel="alternate" hreflang="en" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <link rel="alternate" hreflang="pl" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/pl/guide.html" />
+    <link rel="alternate" hreflang="fr" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/fr/guide.html" />
+    <link rel="alternate" hreflang="es" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/es/guide.html" />
+    <link rel="alternate" hreflang="de" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/de/guide.html" />
+    <link rel="alternate" hreflang="da" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/guide.html" />
+    <link rel="alternate" hreflang="uk" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/guide.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/zh/guide.html" />
+    <link rel="alternate" hreflang="x-default" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/guide.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="KoPy Playground" />
+    <meta property="og:title" content="Як користуватися playground · KoPy Playground" />
+    <meta property="og:description" content="Playground має три частини: панель Файли ліворуч, редактор із вкладкою для кожного скрипту та консоль під ними." />
+    <meta property="og:url" content="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/guide.html" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Як користуватися playground","description":"Playground має три частини: панель Файли ліворуч, редактор із вкладкою для кожного скрипту та консоль під ними.","url":"https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/guide.html","inLanguage":"uk","isPartOf":{"@type":"WebSite","name":"KoPy Playground","url":"https://wtrzcinski.github.io/kotlin-python-playground/"}}</script>
+    <script>(function followColorScheme(key, event) {
+	const system = matchMedia("(prefers-color-scheme: light)");
+	const fixed = new URLSearchParams(location.hash.slice(1)).get("theme");
+	const apply = () => {
+		let choice = fixed;
+		try {
+			choice ??= localStorage.getItem(key);
+		} catch {}
+		const light = choice === "light" || choice !== "dark" && system.matches;
+		document.documentElement.dataset.theme = light ? "light" : "dark";
+	};
+	apply();
+	system.addEventListener("change", apply);
+	window.addEventListener("storage", (change) => {
+		if (change.key === key) apply();
+	});
+	addEventListener(event, apply);
+})("kopy-color-scheme", "kopy-color-scheme");</script>
+    <link rel="stylesheet" href="../docs.css" />
+    <script type="module" src="../isolation.js"></script>
+    <script src="../../embed.js" async></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span class="name">KoPy Playground</span></a>
+      <details class="languages">
+        <summary class="control" aria-label="Мова" title="Мова: Українська">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="1.2"><circle cx="8" cy="8" r="6.5" /><ellipse cx="8" cy="8" rx="3" ry="6.5" /><path d="M1.5 8h13M2.5 4.5h11M2.5 11.5h11" /></g></svg>
+        </summary>
+        <ul>
+<li><a href="../guide.html" lang="en" hreflang="en" data-language="en"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#012169" /><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.4" /><path d="M0 0l18 12M18 0L0 12" stroke="#c8102e" stroke-width="0.9" /><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="4" /><path d="M9 0v12M0 6h18" stroke="#c8102e" stroke-width="2.4" /></svg>English</a></li>
+<li><a href="../pl/guide.html" lang="pl" hreflang="pl" data-language="pl"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#fff" /><path d="M0 6h18v6H0z" fill="#dc143c" /></svg>Polski</a></li>
+<li><a href="../fr/guide.html" lang="fr" hreflang="fr" data-language="fr"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h6v12H0z" fill="#0055a4" /><path d="M6 0h6v12H6z" fill="#fff" /><path d="M12 0h6v12h-6z" fill="#ef4135" /></svg>Français</a></li>
+<li><a href="../es/guide.html" lang="es" hreflang="es" data-language="es"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#aa151b" /><path d="M0 3h18v6H0z" fill="#f1bf00" /></svg>Español</a></li>
+<li><a href="../de/guide.html" lang="de" hreflang="de" data-language="de"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v4H0z" /><path d="M0 4h18v4H0z" fill="#d00" /><path d="M0 8h18v4H0z" fill="#ffce00" /></svg>Deutsch</a></li>
+<li><a href="../da/guide.html" lang="da" hreflang="da" data-language="da"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#c8102e" /><path d="M6.8 0v12M0 6h18" stroke="#fff" stroke-width="1.8" /></svg>Dansk</a></li>
+<li><a href="../uk/guide.html" lang="uk" hreflang="uk" data-language="uk" aria-current="true"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#0057b7" /><path d="M0 6h18v6H0z" fill="#ffd700" /></svg>Українська</a></li>
+<li><a href="../zh/guide.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#ee1c25" /><polygon points="3.00,1.10 3.44,2.39 4.81,2.41 3.71,3.23 4.12,4.54 3.00,3.75 1.88,4.54 2.29,3.23 1.19,2.41 2.56,2.39" fill="#ff0" /><path d="M6 1.2h.01M7.3 2.4h.01M7.3 4h.01M6 5.2h.01" stroke="#ff0" stroke-width="0.9" stroke-linecap="round" /></svg>简体中文</a></li>
+        </ul>
+      </details>
+      <button type="button" class="control scheme" data-labels="{&quot;system&quot;:{&quot;label&quot;:&quot;Кольори: системні&quot;,&quot;title&quot;:&quot;Кольори: системні. Натисніть, щоб змінити на: світлі.&quot;},&quot;light&quot;:{&quot;label&quot;:&quot;Кольори: світлі&quot;,&quot;title&quot;:&quot;Кольори: світлі. Натисніть, щоб змінити на: темні.&quot;},&quot;dark&quot;:{&quot;label&quot;:&quot;Кольори: темні&quot;,&quot;title&quot;:&quot;Кольори: темні. Натисніть, щоб змінити на: системні.&quot;}}" hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="system"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 2 A6 6 0 0 1 8 14 Z" fill="currentColor" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="light"><circle cx="8" cy="8" r="3" fill="currentColor" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="dark"><path d="M10.5 2.5 A6 6 0 1 0 13.5 10.5 A4.5 4.5 0 0 1 10.5 2.5 Z" fill="currentColor" /></svg></button>
+      <a class="cta" href="../../">Playground</a>
+    </header>
+    <script>(function runControls(schemeKey, schemeEvent, storedLanguage) {
+	const button = document.querySelector("header .scheme");
+	const menu = document.querySelector("header .languages");
+	if (button === null || menu === null) return;
+	const labels = JSON.parse(button.dataset.labels ?? "{}");
+	const choices = Object.keys(labels);
+	const stored = () => {
+		try {
+			const choice = localStorage.getItem(schemeKey) ?? "";
+			return choices.includes(choice) ? choice : "system";
+		} catch {
+			return "system";
+		}
+	};
+	const store = (key, value) => {
+		try {
+			localStorage.setItem(key, value);
+		} catch {}
+	};
+	const show = () => {
+		const choice = stored();
+		button.dataset.choice = choice;
+		button.setAttribute("aria-label", labels[choice]?.label ?? "");
+		button.title = labels[choice]?.title ?? "";
+	};
+	show();
+	button.hidden = false;
+	button.addEventListener("click", () => {
+		store(schemeKey, choices[(choices.indexOf(stored()) + 1) % choices.length] ?? "system");
+		dispatchEvent(new Event(schemeEvent));
+		show();
+	});
+	addEventListener("storage", show);
+	const opener = menu.querySelector("summary");
+	const links = [...menu.querySelectorAll("a")];
+	for (const link of links) link.addEventListener("click", () => {
+		store(storedLanguage, link.dataset.language ?? "");
+	});
+	document.addEventListener("pointerdown", (event) => {
+		if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+	});
+	menu.addEventListener("keydown", (event) => {
+		const step = {
+			ArrowDown: 1,
+			ArrowUp: -1
+		}[event.key];
+		if (event.key === "Escape") {
+			menu.open = false;
+			opener?.focus();
+		} else if (step !== void 0 && menu.open) {
+			event.preventDefault();
+			const index = links.findIndex((link) => link === document.activeElement);
+			const next = index === -1 && step === -1 ? -1 : index + step;
+			links.at(next % links.length)?.focus();
+		}
+	});
+})("kopy-color-scheme", "kopy-color-scheme", "kopy-language");</script>
+    <div class="layout">
+      <nav class="sidebar" aria-label="Посібник">
+        <ul>
+<li><a href="../uk/index.html">Запускайте Python у браузері</a></li>
+<li><a href="../uk/guide.html" aria-current="page">Як користуватися playground</a></li>
+<li><a href="../uk/graphics.html">Вікна, малюнки та ігри</a></li>
+<li><a href="../uk/python.html">Що вміє Python тут</a></li>
+<li><a href="../uk/faq.html">Запитання й відповіді</a></li>
+        </ul>
+      </nav>
+      <main>
+<h1 id="як-користуватися-playground">Як користуватися playground</h1>
+<p>Playground має три частини: панель <strong>Файли</strong> ліворуч, <strong>редактор</strong> із вкладкою для кожного скрипту та <strong>консоль</strong> під ними. На телефоні це
+три вкладки: Файли, Код і Консоль.</p>
+<p>Перетягуйте лінії між цими частинами, щоб змінити їхній розмір; playground його запам&#39;ятає. Дві кнопки біля лівого краю вікна ховають і
+показують панель «Файли» та консоль. Консоль повертається, коли запускається скрипт.</p>
+<p>Кнопка з глобусом у верхній панелі змінює мову playground. Кнопка поруч перемикає кольори між системними, світлими й темними та показує значок
+вибраних; цей посібник має такі самі дві кнопки, а вибір у них спільний із playground.</p>
+<h2 id="запуск-і-зупинка">Запуск і зупинка</h2>
+<p>Натисніть <strong>Запустити</strong> або <strong>Ctrl+Enter</strong> (<strong>⌘+Enter</strong> на Mac), щоб запустити скрипт із відкритої вкладки. Рядок під консоллю показує, коли
+скрипт завершився й скільки часу це зайняло. Поки скрипт виконується, кнопка змінюється на <strong>Зупинити</strong>: вона викликає у вашій програмі виняток
+<code>KeyboardInterrupt</code>, як Ctrl+C у терміналі, тож <code>try</code>/<code>finally</code> усе одно виконається. Програму, яка не завершиться за кілька секунд, буде
+перервано без цього, а повторне натискання <strong>Зупинити</strong> перериває її негайно.</p>
+<p>Коли щось іде не так, консоль виводить трасування, як у CPython, а редактор підкреслює код із помилкою та показує повідомлення про неї:</p>
+<pre tabindex="0" class="kopy"><code>def average(numbers):
+    return sum(numbers) / len(numbers)
+
+print(average([3, 4, 5]))
+print(average([]))
+</code></pre>
+<p>Консоль зберігає останні 5000 рядків виводу, або менше, якщо вони довгі, і прокручується до кінця, доки ви не прокрутите її вгору.
+<strong>Очистити</strong> спорожнює її.</p>
+<h2 id="налагодження">Налагодження</h2>
+<p>Точка зупину призупиняє програму на певному рядку, щоб ви могли переглянути її змінні. Клацніть ліворуч від номера рядка або натисніть у ньому
+<strong>F9</strong>, щоб поставити точку зупину в рядку з кодом, і ще раз, щоб її прибрати. Потім натисніть <strong>Налагодити</strong>: скрипт виконається до першої
+точки зупину. Якщо їх немає, він призупиниться на першому рядку.</p>
+<p>Поки програму призупинено, редактор виділяє рядок, який виконається наступним, а панель над консоллю показує змінні та стек викликів: функції,
+які викликали одна одну, щоб дістатися сюди. Виберіть одну з них, щоб побачити її рядок. Кнопки панелі продовжують виконання програми:</p>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Кнопка</th>
+<th>Клавіша</th>
+<th>Що робить</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Продовжити</td>
+<td>F8</td>
+<td>Виконує до наступної точки зупину</td>
+</tr>
+<tr>
+<td>Призупинити</td>
+<td>F8</td>
+<td>Призупиняє програму, що виконується, на її наступному рядку</td>
+</tr>
+<tr>
+<td>Крок через</td>
+<td>F10</td>
+<td>Виконує рядок разом із функціями, які він викликає, і знову зупиняється</td>
+</tr>
+<tr>
+<td>Крок усередину</td>
+<td>F11</td>
+<td>Заходить у функцію, яку викликає рядок</td>
+</tr>
+<tr>
+<td>Крок назовні</td>
+<td>Shift+F11</td>
+<td>Виконує до кінця функції</td>
+</tr>
+<tr>
+<td>Зупинити</td>
+<td></td>
+<td>Завершує програму</td>
+</tr>
+</tbody></table>
+<p>Налагоджувач зупиняється лише у ваших власних файлах, тож крок усередину функції стандартної бібліотеки веде до наступного рядка вашого коду.
+Точки зупину зберігаються разом зі скриптами. Ви можете ставити й прибирати їх, поки програма виконується.</p>
+<p><strong>Призупинити</strong> показує, де перебуває програма, яка не завершується. Програма, що чекає на введення або на клацання у своєму вікні, призупиниться
+на рядку, який виконає після цього.</p>
+<h2 id="введення-даних">Введення даних</h2>
+<p><code>input()</code> чекає на рядок: введіть його в поле, що з&#39;явиться в консолі, і натисніть <strong>Enter</strong>. <strong>Ctrl+D</strong> у порожньому рядку завершує введення,
+тож <code>input()</code> викликає <code>EOFError</code>, як у терміналі.</p>
+<pre tabindex="0" class="kopy"><code>name = input(&quot;What is your name? &quot;)
+print(f&quot;Nice to meet you, {name}.&quot;)
+</code></pre>
+<h2 id="написання-коду">Написання коду</h2>
+<p>Редактор створено для Python:</p>
+<ul>
+<li>він робить відступ у чотири пробіли після рядка, який закінчується на <code>:</code>;</li>
+<li>він підказує імена під час введення: імена з вашого скрипту, ключові слова, вбудовані функції та атрибути імпортованих модулів, наприклад
+<code>math.sq</code> → <code>math.sqrt</code>;</li>
+<li><strong>Ctrl+F</strong> шукає, ліве поле нумерує рядки та згортає блоки, а дужки показують свою пару.</li>
+</ul>
+<h2 id="вкладки-та-файли">Вкладки та файли</h2>
+<p>Кожна вкладка показує файл: <strong>Новий скрипт</strong> відкриває новий файл Python із назвою <code>module_1.py</code>, <code>module_2.py</code> і так далі, а
+<strong>Відкрити приклад</strong> у меню <strong>☰</strong> відкриває приклад у новій вкладці. Закрийте вкладку кнопкою <strong>×</strong> або виберіть її й натисніть <strong>Delete</strong>;
+клавіші зі стрілками переходять між вкладками. Коли ви закриваєте вкладку, її файл залишається: виберіть його на панелі «Файли», щоб відкрити
+знову. Після закриття останньої вкладки редактор порожній, доки ви не відкриєте файл або не створите новий скрипт.</p>
+<p>Кожен файл — це також модуль. Перейменуйте файл на <code>helpers.py</code> у його меню на панелі «Файли» та напишіть <code>import helpers</code> в іншій вкладці:
+кожен запуск бачить найновіший код усіх файлів.</p>
+<h2 id="файли">Файли</h2>
+<p>Ваші скрипти й файли, які програми записують за допомогою <code>open()</code>, містяться разом у приватній файловій системі браузера. Вона зберігається
+після перезавантаження сторінки, і нею користуються всі скрипти playground. Це гарне місце для рекорду чи збереженої гри:</p>
+<pre tabindex="0"><code class="language-python">with open(&quot;visits.txt&quot;, &quot;a&quot;) as file:
+    file.write(&quot;visited\n&quot;)
+
+with open(&quot;visits.txt&quot;) as file:
+    print(&quot;You ran this script&quot;, len(file.readlines()), &quot;times&quot;)
+</code></pre>
+<p>Панель «Файли» показує всі файли: виберіть файл, щоб відкрити його у вкладці. Запускати можна лише файли Python; будь-який інший текстовий файл
+можна редагувати, а файл, який не є текстом, наприклад зображення, можна експортувати. Клацніть файл правою кнопкою миші або торкніться його й
+утримуйте, щоб вибрати <strong>Запустити</strong> чи <strong>Налагодити</strong>, які відкривають файл Python у його вкладці й запускають його, <strong>Перейменувати</strong>,
+<strong>Експортувати</strong> або <strong>Видалити</strong>. Програма теж може змінити чи видалити ваші файли Python, і відкрита вкладка покаже новий код після запуску.
+Програми також можуть створювати, переглядати й видаляти каталоги за допомогою <code>os</code> і <code>pathlib</code>. Вони не мають доступу до файлів вашого комп&#39;ютера.</p>
+<h2 id="збереження-та-поширення">Збереження та поширення</h2>
+<p>Скрипти зберігаються у браузері, поки ви їх пишете, і з&#39;являться знову, коли ви наступного разу відкриєте playground. Щоб поділитися скриптом,
+клацніть його файл на панелі «Файли» правою кнопкою миші або торкніться його й утримуйте, а потім виберіть <strong>Поділитися</strong>. Буде створено
+посилання: код стиснуто в самому посиланні, тому жоден сервер його не зберігає. Хто відкриє посилання, отримає скрипт у новій вкладці, поруч зі
+своїми скриптами.</p>
+<p><strong>Видалити всі файли</strong> в меню <strong>☰</strong> видаляє всі ваші файли разом зі скриптами, закриває всі вкладки, зупиняє запущений скрипт і очищує консоль. Спершу
+з&#39;явиться запит на підтвердження, бо файли не можна буде відновити; якщо файлів немає, ця команда неактивна.</p>
+<h2 id="скрипт-на-вашому-сайті">Скрипт на вашому сайті</h2>
+<p>Ваша власна сторінка, наприклад курс або блог, може показувати скрипт у невеликому редакторі, який його запускає. Додайте до сторінки один раз цей рядок:</p>
+<pre tabindex="0"><code class="language-html">&lt;script src=&quot;https://wtrzcinski.github.io/kotlin-python-playground/embed.js&quot; async&gt;&lt;/script&gt;
+</code></pre>
+<p>Потім дайте клас <code>kopy</code> кожному блоку коду, який має запускатися:</p>
+<pre tabindex="0"><code class="language-html">&lt;pre class=&quot;kopy&quot;&gt;&lt;code&gt;print(&quot;Hello!&quot;)&lt;/code&gt;&lt;/pre&gt;
+</code></pre>
+<p>Відвідувачі можуть змінити код і запустити його. Щоб запускати
+блоки з інструмента Markdown, які не мають цього класу, додайте <code>data-selector=&quot;pre code.language-python&quot;</code> до першого рядка. Редактори
+мають кольори системи, якщо в цьому рядку немає також <code>data-theme=&quot;light&quot;</code> або <code>data-theme=&quot;dark&quot;</code>.</p>
+<p>Багато платформ для курсів не приймають скриптів, але приймають <code>iframe</code>. Створіть посилання командою <strong>Поділитися</strong> й додайте <code>embed.html</code> перед його <code>#</code>:</p>
+<pre tabindex="0"><code class="language-html">&lt;iframe src=&quot;https://wtrzcinski.github.io/kotlin-python-playground/embed.html#code=...&quot; title=&quot;Python&quot; width=&quot;100%&quot; height=&quot;400&quot;&gt;&lt;/iframe&gt;
+</code></pre>
+<p>Такий скрипт щоразу починає без файлів, а <code>input()</code> викликає <code>EOFError</code>, бо на більшості сайтів не може чекати на рядок.</p>
+<h2 id="комбінації-клавіш">Комбінації клавіш</h2>
+<table tabindex="0">
+<thead>
+<tr>
+<th>Клавіші</th>
+<th>Що роблять</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ctrl+Enter, ⌘+Enter</td>
+<td>Запускає скрипт</td>
+</tr>
+<tr>
+<td>Ctrl+F, ⌘+F</td>
+<td>Шукає у скрипті</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Ставить або прибирає точку зупину</td>
+</tr>
+<tr>
+<td>F8, F10, F11</td>
+<td>Продовжує, призупиняє та виконує крок під час налагодження</td>
+</tr>
+<tr>
+<td>Enter</td>
+<td>Надсилає рядок до <code>input()</code></td>
+</tr>
+<tr>
+<td>Ctrl+D</td>
+<td>Завершує введення</td>
+</tr>
+<tr>
+<td>← → Home End</td>
+<td>Переходить між вкладками, коли одна з них у фокусі</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>Закриває вибрану вкладку</td>
+</tr>
+</tbody></table>
+
+      </main>
+    </div>
+    <footer>
+      Безкоштовне програмне забезпечення з відкритим кодом за ліцензією MIT · <a href="https://github.com/wtrzcinski/kotlin-python" rel="noopener">Вихідний код на GitHub</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23f3b205'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'sans-serif'%20font-size%3D'15'%20font-weight%3D'bold'%20text-anchor%3D'middle'%20fill%3D'%23161616'%3EPy%3C%2Ftext%3E%3C%2Fsvg%3E" />
+    <title>Запитання й відповіді · KoPy Playground</title>
+    <meta name="description" content="Про що запитують: чи playground безкоштовний, куди потрапляє код, робота без інтернету, браузери, пакети та швидкість." />
+    <link rel="canonical" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/faq.html" />
+    <link rel="alternate" hreflang="en" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/faq.html" />
+    <link rel="alternate" hreflang="pl" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/pl/faq.html" />
+    <link rel="alternate" hreflang="fr" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/fr/faq.html" />
+    <link rel="alternate" hreflang="es" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/es/faq.html" />
+    <link rel="alternate" hreflang="de" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/de/faq.html" />
+    <link rel="alternate" hreflang="da" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/da/faq.html" />
+    <link rel="alternate" hreflang="uk" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/faq.html" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/zh/faq.html" />
+    <link rel="alternate" hreflang="x-default" href="https://wtrzcinski.github.io/kotlin-python-playground/docs/faq.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="KoPy Playground" />
+    <meta property="og:title" content="Запитання й відповіді · KoPy Playground" />
+    <meta property="og:description" content="Про що запитують: чи playground безкоштовний, куди потрапляє код, робота без інтернету, браузери, пакети та швидкість." />
+    <meta property="og:url" content="https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/faq.html" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Запитання й відповіді","description":"Про що запитують: чи playground безкоштовний, куди потрапляє код, робота без інтернету, браузери, пакети та швидкість.","url":"https://wtrzcinski.github.io/kotlin-python-playground/docs/uk/faq.html","inLanguage":"uk","isPartOf":{"@type":"WebSite","name":"KoPy Playground","url":"https://wtrzcinski.github.io/kotlin-python-playground/"}}</script>
+    <script>(function followColorScheme(key, event) {
+	const system = matchMedia("(prefers-color-scheme: light)");
+	const fixed = new URLSearchParams(location.hash.slice(1)).get("theme");
+	const apply = () => {
+		let choice = fixed;
+		try {
+			choice ??= localStorage.getItem(key);
+		} catch {}
+		const light = choice === "light" || choice !== "dark" && system.matches;
+		document.documentElement.dataset.theme = light ? "light" : "dark";
+	};
+	apply();
+	system.addEventListener("change", apply);
+	window.addEventListener("storage", (change) => {
+		if (change.key === key) apply();
+	});
+	addEventListener(event, apply);
+})("kopy-color-scheme", "kopy-color-scheme");</script>
+    <link rel="stylesheet" href="../docs.css" />
+    
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">Py</span><span class="name">KoPy Playground</span></a>
+      <details class="languages">
+        <summary class="control" aria-label="Мова" title="Мова: Українська">
+          <svg class="icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><g stroke-width="1.2"><circle cx="8" cy="8" r="6.5" /><ellipse cx="8" cy="8" rx="3" ry="6.5" /><path d="M1.5 8h13M2.5 4.5h11M2.5 11.5h11" /></g></svg>
+        </summary>
+        <ul>
+<li><a href="../faq.html" lang="en" hreflang="en" data-language="en"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#012169" /><path d="M0 0l18 12M18 0L0 12" stroke="#fff" stroke-width="2.4" /><path d="M0 0l18 12M18 0L0 12" stroke="#c8102e" stroke-width="0.9" /><path d="M9 0v12M0 6h18" stroke="#fff" stroke-width="4" /><path d="M9 0v12M0 6h18" stroke="#c8102e" stroke-width="2.4" /></svg>English</a></li>
+<li><a href="../pl/faq.html" lang="pl" hreflang="pl" data-language="pl"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#fff" /><path d="M0 6h18v6H0z" fill="#dc143c" /></svg>Polski</a></li>
+<li><a href="../fr/faq.html" lang="fr" hreflang="fr" data-language="fr"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h6v12H0z" fill="#0055a4" /><path d="M6 0h6v12H6z" fill="#fff" /><path d="M12 0h6v12h-6z" fill="#ef4135" /></svg>Français</a></li>
+<li><a href="../es/faq.html" lang="es" hreflang="es" data-language="es"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#aa151b" /><path d="M0 3h18v6H0z" fill="#f1bf00" /></svg>Español</a></li>
+<li><a href="../de/faq.html" lang="de" hreflang="de" data-language="de"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v4H0z" /><path d="M0 4h18v4H0z" fill="#d00" /><path d="M0 8h18v4H0z" fill="#ffce00" /></svg>Deutsch</a></li>
+<li><a href="../da/faq.html" lang="da" hreflang="da" data-language="da"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#c8102e" /><path d="M6.8 0v12M0 6h18" stroke="#fff" stroke-width="1.8" /></svg>Dansk</a></li>
+<li><a href="../uk/faq.html" lang="uk" hreflang="uk" data-language="uk" aria-current="true"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v6H0z" fill="#0057b7" /><path d="M0 6h18v6H0z" fill="#ffd700" /></svg>Українська</a></li>
+<li><a href="../zh/faq.html" lang="zh-Hans" hreflang="zh-Hans" data-language="zh"><svg class="flag" viewBox="0 0 18 12" aria-hidden="true"><path d="M0 0h18v12H0z" fill="#ee1c25" /><polygon points="3.00,1.10 3.44,2.39 4.81,2.41 3.71,3.23 4.12,4.54 3.00,3.75 1.88,4.54 2.29,3.23 1.19,2.41 2.56,2.39" fill="#ff0" /><path d="M6 1.2h.01M7.3 2.4h.01M7.3 4h.01M6 5.2h.01" stroke="#ff0" stroke-width="0.9" stroke-linecap="round" /></svg>简体中文</a></li>
+        </ul>
+      </details>
+      <button type="button" class="control scheme" data-labels="{&quot;system&quot;:{&quot;label&quot;:&quot;Кольори: системні&quot;,&quot;title&quot;:&quot;Кольори: системні. Натисніть, щоб змінити на: світлі.&quot;},&quot;light&quot;:{&quot;label&quot;:&quot;Кольори: світлі&quot;,&quot;title&quot;:&quot;Кольори: світлі. Натисніть, щоб змінити на: темні.&quot;},&quot;dark&quot;:{&quot;label&quot;:&quot;Кольори: темні&quot;,&quot;title&quot;:&quot;Кольори: темні. Натисніть, щоб змінити на: системні.&quot;}}" hidden><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="system"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M8 2 A6 6 0 0 1 8 14 Z" fill="currentColor" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="light"><circle cx="8" cy="8" r="3" fill="currentColor" /><path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg><svg class="icon" viewBox="0 0 16 16" aria-hidden="true" data-icon="dark"><path d="M10.5 2.5 A6 6 0 1 0 13.5 10.5 A4.5 4.5 0 0 1 10.5 2.5 Z" fill="currentColor" /></svg></button>
+      <a class="cta" href="../../">Playground</a>
+    </header>
+    <script>(function runControls(schemeKey, schemeEvent, storedLanguage) {
+	const button = document.querySelector("header .scheme");
+	const menu = document.querySelector("header .languages");
+	if (button === null || menu === null) return;
+	const labels = JSON.parse(button.dataset.labels ?? "{}");
+	const choices = Object.keys(labels);
+	const stored = () => {
+		try {
+			const choice = localStorage.getItem(schemeKey) ?? "";
+			return choices.includes(choice) ? choice : "system";
+		} catch {
+			return "system";
+		}
+	};
+	const store = (key, value) => {
+		try {
+			localStorage.setItem(key, value);
+		} catch {}
+	};
+	const show = () => {
+		const choice = stored();
+		button.dataset.choice = choice;
+		button.setAttribute("aria-label", labels[choice]?.label ?? "");
+		button.title = labels[choice]?.title ?? "";
+	};
+	show();
+	button.hidden = false;
+	button.addEventListener("click", () => {
+		store(schemeKey, choices[(choices.indexOf(stored()) + 1) % choices.length] ?? "system");
+		dispatchEvent(new Event(schemeEvent));
+		show();
+	});
+	addEventListener("storage", show);
+	const opener = menu.querySelector("summary");
+	const links = [...menu.querySelectorAll("a")];
+	for (const link of links) link.addEventListener("click", () => {
+		store(storedLanguage, link.dataset.language ?? "");
+	});
+	document.addEventListener("pointerdown", (event) => {
+		if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+	});
+	menu.addEventListener("keydown", (event) => {
+		const step = {
+			ArrowDown: 1,
+			ArrowUp: -1
+		}[event.key];
+		if (event.key === "Escape") {
+			menu.open = false;
+			opener?.focus();
+		} else if (step !== void 0 && menu.open) {
+			event.preventDefault();
+			const index = links.findIndex((link) => link === document.activeElement);
+			const next = index === -1 && step === -1 ? -1 : index + step;
+			links.at(next % links.length)?.focus();
+		}
+	});
+})("kopy-color-scheme", "kopy-color-scheme", "kopy-language");</script>
+    <div class="layout">
+      <nav class="sidebar" aria-label="Посібник">
+        <ul>
+<li><a href="../uk/index.html">Запускайте Python у браузері</a></li>
+<li><a href="../uk/guide.html">Як користуватися playground</a></li>
+<li><a href="../uk/graphics.html">Вікна, малюнки та ігри</a></li>
+<li><a href="../uk/python.html">Що вміє Python тут</a></li>
+<li><a href="../uk/faq.html" aria-current="page">Запитання й відповіді</a></li>
+        </ul>
+      </nav>
+      <main>
+<h1 id="запитання-й-відповіді">Запитання й відповіді</h1>
+<p>Про що запитують: чи playground безкоштовний, куди потрапляє код, робота без інтернету, браузери, пакети та швидкість.</p>
+<h2 id="це-безкоштовно">Це безкоштовно?</h2>
+<p>Так. Playground безкоштовний, без облікового запису та реклами, а KoPy має відкритий код за
+<a href="https://github.com/wtrzcinski/kotlin-python/blob/main/LICENSE" rel="noopener">ліцензією MIT</a>.</p>
+<h2 id="чи-надсилається-кудись-мій-код">Чи надсилається кудись мій код?</h2>
+<p>Ні. Python працює всередині сторінки, на вашому комп&#39;ютері. Скрипти й файли зберігаються у сховищі браузера, а посилання, створене командою
+<strong>Поділитися</strong>, містить код у частині адреси після <code>#</code>, яку браузери не надсилають на сервер.</p>
+<h2 id="чи-працює-це-без-інтернету">Чи працює це без інтернету?</h2>
+<p>Так, після першого відвідування: сторінка й інтерпретатор залишаються в кеші браузера, тож можна відкрити playground і запускати скрипти без
+з&#39;єднання.</p>
+<h2 id="у-яких-браузерах-це-працює">У яких браузерах це працює?</h2>
+<p>У нових версіях Chrome, Edge, Firefox і Safari, на комп&#39;ютерах і телефонах. На телефоні редактор, консоль і файли — це три вкладки.</p>
+<h2 id="де-зберігаються-мої-скрипти-й-файли">Де зберігаються мої скрипти й файли?</h2>
+<p>У сховищі браузера, лише для цього сайту. Якщо очистити дані сайту в браузері, їх буде видалено; між браузерами та пристроями вони не
+спільні. Щоб перенести скрипт на інший пристрій, скористайтеся командою <strong>Поділитися</strong> в меню його файлу.</p>
+<h2 id="це-справжній-python">Це справжній Python?</h2>
+<p>Це мова Python, яку виконує KoPy, інтерпретатор, написаний з нуля мовою Kotlin, а не CPython, інтерпретатор із python.org. Більшість програм
+працюють однаково; сторінка <a href="python.html">Що вміє Python тут</a> описує, чого бракує.</p>
+<h2 id="чи-можна-встановлювати-пакети-за-допомогою-pip">Чи можна встановлювати пакети за допомогою pip?</h2>
+<p>Ні. У playground є модулі стандартної бібліотеки, перелічені на сторінці <a href="python.html">Що вміє Python тут</a>, але немає <code>pip</code>, а пакети, написані
+мовою C, не можуть у ньому працювати. Частину NumPy вбудовано.</p>
+<h2 id="чому-моя-програма-зупиняється-на-input">Чому моя програма зупиняється на <code>input()</code>?</h2>
+<p>Вона чекає на вас: введіть рядок у полі консолі та натисніть <strong>Enter</strong>. <strong>Зупинити</strong> завершує програму.</p>
+<h2 id="чому-це-повільніше-ніж-python-на-моєму-комп39ютері">Чому це повільніше, ніж Python на моєму комп&#39;ютері?</h2>
+<p>KoPy інтерпретує програму у WebAssembly, в ізольованому середовищі браузера, а це коштує швидкості. Цього достатньо для навчання, головоломок,
+малюнків та ігор.</p>
+<h2 id="як-це-зроблено">Як це зроблено?</h2>
+<p>KoPy — це інтерпретатор Python, написаний на Kotlin Multiplatform; той самий код працює на JVM, як нативна програма в Linux і Windows, у Node.js
+і тут, скомпільований у WebAssembly. Вікна <code>tkinter</code> малюються за допомогою Compose Multiplatform. Вихідний код — на
+<a href="https://github.com/wtrzcinski/kotlin-python" rel="noopener">GitHub</a>.</p>
+
+      </main>
+    </div>
+    <footer>
+      Безкоштовне програмне забезпечення з відкритим кодом за ліцензією MIT · <a href="https://github.com/wtrzcinski/kotlin-python" rel="noopener">Вихідний код на GitHub</a>
+    </footer>
+  </body>
+</html>
