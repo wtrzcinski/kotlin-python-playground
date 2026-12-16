@@ -1,0 +1,1 @@
+{"_opcode.py":"\"\"\"KoPy's _opcode, which is C in CPython: only ENABLE_SPECIALIZATION, which test.support reads.\n\nKoPy's bytecode is not CPython's, so it does not specialize CPython's instructions, and the functions of CPython's _opcode that describe\nthem, such as stack_effect and has_arg, belong to dis.\n\"\"\"\n\nENABLE_SPECIALIZATION = False\n"}
